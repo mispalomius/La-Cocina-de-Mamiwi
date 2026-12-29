@@ -16,18 +16,14 @@
 </head>
 <body>
 <aside class="barra-lado">
-<a class="marca" href="#inicio"><img src="img/mama-cara.svg" alt="">La cocina de Mamiwi</a>
+<button class="marca" data-a="mensaje" aria-haspopup="dialog" title="Leer el mensaje de hoy"><span class="cara"><img src="img/mama-cara.svg" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C4 14 3 10 4.5 7C6.5 3.8 10.5 4.5 12 8C13.5 4.5 17.5 3.8 19.5 7C21 10 20 14 12 20Z" fill="#c23f45"/></svg></span>La cocina de Mamiwi</button>
 <nav aria-label="Principal" id="nav"></nav>
 </aside>
 <div class="pagina">
 <main id="vista"><p class="aviso">Abriendo la cocina…</p></main>
 <footer>
 <p id="ejemplo" hidden>Las recetas, los trucos y los mensajes son de ejemplo.</p>
-<p>Lo que apuntas se guarda en este aparato.
-<button class="enlace" data-a="copia">Guardar una copia</button>
-<button class="enlace" data-a="recuperar">Recuperar una copia</button>
-<a class="enlace" href="#paloma">El rincón de Paloma</a></p>
-<input type="file" id="archivo" accept=".json,application/json" hidden>
+<p>Lo que apuntas se guarda en este aparato. <a class="enlace" href="#paloma">El rincón de Paloma</a></p>
 </footer>
 </div>
 <dialog id="dlg" aria-labelledby="dlg-t"></dialog>

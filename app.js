@@ -135,6 +135,9 @@ const titulo=(i,t,extra='')=>`<div class="cabeza"><h2>${icono(i)}${t}</h2>${extr
 const navSemana=()=>`<div class="semanas"><button class="boton" data-a="mover" data-n="-7" aria-label="Semana anterior">${icono('izq')}</button><b>${rango(lunes)}</b><button class="boton" data-a="mover" data-n="7" aria-label="Semana siguiente">${icono('der')}</button>${lunes!==lunesDe(new Date())?'<button class="enlace" data-a="hoy">Ir a esta semana</button>':''}</div>`;
 const corazon=r=>{const si=E.favoritas.includes(r.id);return `<button class="corazon" data-a="favorita" data-id="${esc(r.id)}" aria-pressed="${si}" aria-label="${esc(r.nombre)}, favorita">${icono('corazon')}</button>`};
 const tarjeta=r=>`<li class="tarjeta"><a href="#receta-${esc(r.id)}">${foto(r)}<h3>${esc(r.nombre)}</h3><small>${r.minutos?`${icono('reloj')}${r.minutos} min`:esc(r.tipo)}</small></a>${corazon(r)}</li>`;
+// Al tocar «La cocina de Mamiwi»: el mensaje de hoy (o todos los de hoy, si hay varios con esta fecha)
+function verMensaje(){const deHoy=D.mensajes.filter(m=>m.fecha===hoy()),l=!otro&&deHoy.length?deHoy.map(m=>m.texto):[mensaje()];
+  abrir(otro?'Otro mensaje para ti':'Tu mensaje de hoy',`<div class="mensaje"><img src="img/paloma-feliz.svg" alt="Paloma, sonriendo"><div>${l.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="firma">Paloma</p></div></div><div class="fila"><button class="boton rosa" data-a="otro">Otro mensaje</button></div>`)}
 const consejoDelDia=()=>nota('Un mensaje de Paloma',mensaje(),'paloma-cara','<button class="boton" data-a="otro">Otro mensaje</button>');
 
 function vInicio(){
@@ -143,7 +146,7 @@ function vInicio(){
   const junta=l=>l.map(nombre).join(' con ').toLowerCase();
   const frase=hoyP[0].length&&hoyP[1].length?`Hoy tienes ${junta(hoyP[0])} para comer y ${junta(hoyP[1])} para cenar.`:hoyP[0].length?`Hoy tienes ${junta(hoyP[0])} para comer. ¿Y para cenar?`:hoyP[1].length?`Hoy cenas ${junta(hoyP[1])}. ¿Y para comer?`:'Hoy todavía no has elegido nada. ¿Qué te apetece?';
   const puestas=w.platos.flat().filter(l=>l.length).length;
-  const plato=m=>{const l=hoyP[m],r=l.length?receta(l[0].id):null;return `<div class="hoy-plato ${m?'lila':'trigo'}">${l.length?foto(r):'<span class="foto sin"></span>'}<span class="etiqueta">${icono(m?'luna':'sol')}${m?'Cena':'Comida'}</span><div><h3>${l.length?l.map(p=>esc(nombre(p))).join('<br>'):'Sin elegir'}</h3>${r?`<a href="#receta-${esc(r.id)}">Ver receta</a>`:`<button class="enlace" data-a="hoyelegir" data-m="${m}">${l.length?'Cambiar':'Elegir '+MOMENTO[m]}</button>`}</div></div>`};
+  const plato=m=>{const l=hoyP[m],r=l.length?receta(l[0].id):null;return `<div class="hoy-plato ${m?'lila':'trigo'}${l.length?'':' sin-plato'}">${l.length?foto(r):''}<span class="etiqueta">${icono(m?'luna':'sol')}${m?'Cena':'Comida'}</span><div>${l.length?`<h3>${l.map(p=>esc(nombre(p))).join('<br>')}</h3>`:''}${r?`<a href="#receta-${esc(r.id)}">Ver receta</a>`:`<button class="enlace" data-a="hoyelegir" data-m="${m}">${l.length?'Cambiar':'Elegir '+MOMENTO[m]}</button>`}</div></div>`};
   const prox=[1,2,3,4,5].map(n=>{const k=mas(hoy(),n),D2=deClave(k),l=lunesDe(D2),i=(D2.getDay()+6)%7,p=semana(l).platos[i];
     return `<li><b class="${TONO[i%3]}">${DIAS[i].slice(0,3)}</b><span>${[0,1].map(m=>p[m].length?p[m].map(x=>esc(nombre(x))).join(', '):`<button class="enlace" data-a="proxelegir" data-l="${l}" data-d="${i}" data-m="${m}">Elegir ${MOMENTO[m]}</button>`).join('<br>')}</span></li>`}).join('');
   const g=compraDe(L).filter(([s])=>s!==BASICO).flatMap(([s,l])=>l.map(c=>({...c,tipo:'hecho'}))),cosas=[...w.extra.map((e,i)=>({clave:String(i),nombre:e.t,ok:e.ok,tipo:'extra'})),...g].sort((a,b)=>a.ok-b.ok);
@@ -319,23 +322,14 @@ function papel(que,id){const p=$('#papel');p.className=que==='semana'?'':'vertic
 async function imprimir(que,id){
   if(enPrueba())return abrir('Imprimir','<p>En esta versión de prueba el botón de imprimir está apagado. Funcionará cuando la web tenga su propia dirección.</p>');
   papel(que,id);await Promise.all([...$('#papel').querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));print()}
-function guardarCopia(){
-  if(enPrueba())return abrir('Guardar una copia','<p>En esta versión de prueba no se pueden guardar copias. Funcionará cuando la web tenga su propia dirección.</p>');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({cuaderno:1,estado:E,fotos})],{type:'application/json'}));a.download=`la-cocina-de-mama-${hoy()}.json`;a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),6e4);avisar('Copia guardada en tus descargas.')}
-async function recuperar(f){let x;
-  try{x=JSON.parse(await f.text());if(x.cuaderno!==1||!x.estado)throw 0;x.estado=limpiarEstado(x.estado)}catch{return avisar('Ese archivo no es una copia de esta cocina.')}
-  if(!await preguntar('Recuperar esta copia','Se cambiará todo lo que hay ahora aquí por lo que hay en la copia.','Sí, recuperar'))return;
-  const fs=Object.fromEntries(Object.entries(x.fotos||{}).filter(([k,v])=>/^[A-Za-z0-9-]+$/.test(k)&&typeof v==='string'&&FOTO.test(v)));
-  try{await poner({estado:x.estado,...Object.fromEntries(Object.entries(fs).map(([k,v])=>['foto:'+k,v]))},true)}catch{return avisar('No he podido recuperar la copia. Todo sigue como estaba.')}
-  E=x.estado;fotos=fs;pintar(true);avisar('Copia recuperada.')}
 async function reducir(f,lado=900,q=.78){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();
   const k=Math.min(1,lado/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,i.naturalWidth*k);c.height=Math.max(1,i.naturalHeight*k);
   const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}finally{URL.revokeObjectURL(u)}}
 
 /* ---------- Acciones ---------- */
 const A={
-  otro(){otro++;repintar('[data-a=otro]')},
+  otro(){otro++;const enVentana=dlg.open;repintar(enVentana?'':'[data-a=otro]');if(enVentana){verMensaje();$('#dlg [data-a=otro]').focus()}},
+  mensaje(){otro=0;verMensaje()},
   hoyelegir(b){lunes=lunesDe(new Date());abrirElegir((new Date().getDay()+6)%7,+b.dataset.m,semana(lunes).platos[(new Date().getDay()+6)%7][+b.dataset.m].length?0:null)},
   proxelegir(b){lunes=b.dataset.l;abrirElegir(+b.dataset.d,+b.dataset.m)},
   favorita(b){const id=b.dataset.id,i=E.favoritas.indexOf(id);i<0?E.favoritas.push(id):E.favoritas.splice(i,1);guardar();b.setAttribute('aria-pressed',i<0);if(filtro==='favoritas'&&$('#tarjetas'))$('#tarjetas').innerHTML=tarjetas()},
@@ -378,7 +372,6 @@ const A={
   quitarextra(b){const antes=copiaE(),[e]=paraCambiar(lunes).extra.splice(+b.dataset.i,1);guardar();pintar();avisar(`He quitado: ${e.t}.`,antes)},
   imprimir(b){imprimir(b.dataset.que,b.dataset.id)},
   async desconectar(){if(!await preguntar('Desconectar GitHub','Se borrará la llave de este navegador. Lo publicado sigue en la web.','Sí, desconectar'))return;gh=null;ponerLocal(LLAVE,null);pintar(true)},
-  copia:guardarCopia,recuperar(){$('#archivo').click()}
 };
 // Los platos apuntados sin receta con este mismo nombre quedan enlazados a ella
 const enlazar=r=>{for(const w of Object.values(E.semanas))for(const p of w.platos.flat(2))if(!receta(p.id)&&raiz(p.t||'')===raiz(r.nombre)){p.id=r.id;p.t=r.nombre}};
@@ -390,7 +383,6 @@ document.addEventListener('input',e=>{const t=e.target;
   else if(t.id==='d-busca'){buscaD=t.value;$('#d-lista').innerHTML=opciones()}
   else if(t.form?.id==='form'&&t.type!=='file'){const f=Object.fromEntries(new FormData(t.form));f.id=t.form.dataset.id;ponerLocal(BORRADOR,f)}});
 document.addEventListener('change',async e=>{const t=e.target;
-  if(t.id==='archivo'&&t.files[0]){const f=t.files[0];t.value='';return recuperar(f)}
   if(t.dataset.plan){const id=t.dataset.plan,antes=planDe(id).temporada;t.disabled=true;
     if(await conEspera(null,()=>publicar('Cambiar temporada',d=>{const p=(d.planes||[]).find(x=>esPlan(x,id));if(p)p.temporada=t.value}))){if(location.hash==='#planes'&&!planNuevo.length)pintar();else t.disabled=false;avisar(LISTO)}else{t.value=antes;t.disabled=false}return}
   if(t.id==='p-fotos'){const fs=[...t.files];t.value='';for(const f of fs)try{planNuevo.push(await reducir(f,1800,.85))}catch{avisar(`No he podido abrir “${f.name}”. Prueba con una foto JPG o PNG.`)}
