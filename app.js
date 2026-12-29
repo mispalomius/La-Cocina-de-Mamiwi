@@ -149,7 +149,7 @@ function vInicio(){
   const g=compraDe(L).filter(([s])=>s!==BASICO).flatMap(([s,l])=>l.map(c=>({...c,tipo:'hecho'}))),cosas=[...w.extra.map((e,i)=>({clave:String(i),nombre:e.t,ok:e.ok,tipo:'extra'})),...g].sort((a,b)=>a.ok-b.ok);
   const favs=todas().sort((a,b)=>E.favoritas.includes(b.id)-E.favoritas.includes(a.id)||!!rutaFoto(b)-!!rutaFoto(a)).slice(0,4);
   return `<header class="portada"><div><img class="heroe" src="img/paloma-cocina.svg" alt="Paloma con delantal y cuchara de madera"><div class="bocadillo"><h1>${saludo}, ${apodo()}!</h1><p>${esc(frase)}</p></div><a class="papelito" href="#semana"><b>Tu semana</b><span>${puestas} de 14 comidas elegidas</span><i><i style="width:${puestas/14*100}%"></i></i></a></div><img class="colgante" src="img/deco-colgante.svg" alt=""><div class="estante" aria-hidden="true">${['albahaca','limones','utensilios','tomates','aceite'].map(x=>`<img src="img/deco-${x}.svg" alt="" class="d-${x}">`).join('')}</div></header>
-  <div class="fondo-deco"><img class="olivo uno" src="img/deco-olivo.svg" alt=""><img class="olivo dos" src="img/deco-olivo.svg" alt=""><div class="cuerpo rejilla">${planDe(L)?`<div class="todo">${avisoPlan(L)}</div>`:''}<section class="caja">${titulo('corazon','Hoy en tu cocina',`<span class="fecha">${DIAS[d]}, ${new Date().getDate()} de ${mes(new Date())}</span>`)}<div class="hoy">${plato(0)}${plato(1)}</div></section>
+  <div class="fondo-deco"><img class="olivo uno" src="img/deco-olivo.svg" alt=""><img class="olivo dos" src="img/deco-olivo.svg" alt=""><div class="cuerpo rejilla"><section class="caja">${titulo('corazon','Hoy en tu cocina',`<span class="fecha">${DIAS[d]}, ${new Date().getDate()} de ${mes(new Date())}</span>`)}<div class="hoy">${plato(0)}${plato(1)}</div></section>
   <section class="caja">${titulo('semana','Próximos días')}<ul class="proximos">${prox}</ul></section>
   <section class="caja">${titulo('recetas','Recetas','<a class="boton rosa" href="#recetas">Ver todas</a>')}<ul class="tarjetas cuatro">${favs.map(tarjeta).join('')||'<li>Todavía no hay recetas.</li>'}</ul></section>
   <section class="caja">${titulo('compra','La compra')}${cosas.length?`<ul>${cosas.slice(0,5).map(c=>filaCompra(c,c.tipo)).join('')}</ul>`:'<p>Elige los platos y te preparo la lista.</p>'}<a class="boton rosa ancho" href="#compra">Ver la lista entera</a></section>
@@ -158,10 +158,9 @@ function vInicio(){
 function hueco(l,d,m){
   if(!l.length)return `<div class="hueco"><button class="boton vacio-b" data-a="elegir" data-d="${d}" data-m="${m}" aria-label="Elegir ${MOMENTO[m]} del ${DIAS[d].toLowerCase()}">${icono('mas')}Elegir ${MOMENTO[m]}</button></div>`;
   return `<div class="hueco">${l.map((p,i)=>`<button class="plato" data-a="plato" data-d="${d}" data-m="${m}" data-i="${i}">${foto(receta(p.id))}<span>${i?'':`<small>${m?'Cena':'Comida'}</small>`}<b>${esc(nombre(p))}</b></span></button>`).join('')}</div>`}
-const avisoPlan=k=>planDe(k)?`<section class="oferta"><img src="img/paloma-feliz.svg" alt=""><div><h2>¡Ya tienes el plan de Luisa de esta semana!</h2><div class="fila"><a class="boton oscuro" href="#planes">Ver el plan</a></div></div></section>`:'';
 function vSemana(){
-  const w=semana(lunes),h=hoy(),v=vacia(lunes),oferta=avisoPlan(lunes)+(v&&!vacia(mas(lunes,-7))?'<div class="fila"><button class="boton" data-a="repetir">Repetir la semana anterior</button></div>':'');
-  return `<div class="cuerpo"><div class="cabeza"><h1>Mi semana</h1></div>${navSemana()}${oferta}
+  const w=semana(lunes),h=hoy(),v=vacia(lunes),oferta=(v&&!vacia(mas(lunes,-7))?'<div class="fila"><button class="boton" data-a="repetir">Repetir la semana anterior</button></div>':'');
+  return `<div class="cuerpo"><div class="cabeza"><h1>Mi semana</h1><a class="boton" href="#planes">${icono('planes')}Ver los planes de Luisa</a></div>${navSemana()}${oferta}
   <ul class="caja dias">${DIAS.map((n,d)=>{const f=mas(lunes,d);return `<li class="dia${f===h?' es-hoy':''}"><h2>${n}<small>${f===h?'Hoy, ':''}${deClave(f).getDate()} de ${mes(deClave(f))}</small></h2>${hueco(w.platos[d][0],d,0)}${hueco(w.platos[d][1],d,1)}</li>`}).join('')}</ul>
   ${v?'':'<p><button class="enlace" data-a="vaciar">Dejar la semana en blanco</button></p>'}</div>`}
 
@@ -204,16 +203,26 @@ const verFoto=f=>f?`<img src="${esc(f)}" alt="Foto del plato"><button type="butt
 
 /* ---------- Planes de Luisa ---------- */
 const RE_PLAN=/^planes\/[A-Za-z0-9-]+\.jpg$/;
-const planesOrden=()=>(D.planes||[]).filter(p=>/^\d{4}-\d\d-\d\d$/.test(p.semana)&&Array.isArray(p.fotos)).sort((a,b)=>b.semana.localeCompare(a.semana));
-const planDe=k=>planesOrden().find(p=>p.semana===k);
+const TEMPORADAS={primavera:'Primavera',verano:'Verano',otono:'Otoño',invierno:'Invierno'};
+const temporadaDe=d=>['invierno','invierno','primavera','primavera','primavera','verano','verano','verano','otono','otono','otono','invierno'][d.getMonth()];
+// Los primeros planes se guardaban por semana: su temporada sale de esa fecha
+const planes=()=>(Array.isArray(D.planes)?D.planes:[]).map(p=>({id:String(p.id||p.semana||''),nota:p.nota,fotos:(Array.isArray(p.fotos)?p.fotos:[]).filter(rutaPlan),
+  temporada:Object.hasOwn(TEMPORADAS,p.temporada)?p.temporada:/^\d{4}-\d\d-\d\d$/.test(p.semana)?temporadaDe(deClave(p.semana)):'invierno'})).filter(p=>p.id&&p.fotos.length).reverse();
+const planDe=id=>planes().find(p=>p.id===id);
+const esPlan=(x,id)=>String(x.id||x.semana||'')===id;
+let filtroPlan='';
 const rutaPlan=f=>nuevas[f]||(RE_PLAN.test(f)?f:'');
 const puedeSubir=()=>!!gh||enPrueba();
 let planNuevo=[]; // fotos elegidas, aún sin subir
 const vistas=()=>planNuevo.map((f,i)=>`<span class="mini"><img src="${esc(f)}" alt="Foto ${i+1}"><button type="button" class="boton" data-a="quitarfoto" data-i="${i}" aria-label="Quitar la foto ${i+1}">Quitar</button></span>`).join('');
-function vPlanes(){planNuevo=[];const L=lunesDe(new Date()),l=planesOrden();
-  const subir=!puedeSubir()?'':`<form class="caja form" id="subir-plan"><h2>Subir un plan</h2>${gh?'':'<p class="falta">Esto es una prueba: lo que subas aquí desaparece al cerrar.</p>'}<div class="par"><div><label for="p-semana">Semana</label><select id="p-semana">${[-3,-2,-1,0,1,2,3,4].map(n=>mas(L,n*7)).map(k=>`<option value="${k}"${k===L?' selected':''}>${rango(k)}${k===L?' (esta semana)':''}</option>`).join('')}</select></div><div><label for="p-fotos">Fotos del plan</label><input id="p-fotos" type="file" accept="image/*" multiple></div></div><div class="minis" id="p-ver"></div>
+const opcionesT=t=>Object.entries(TEMPORADAS).map(([k,n])=>`<option value="${k}"${k===t?' selected':''}>${n}</option>`).join('');
+const cajaPlan=p=>{const t=TEMPORADAS[p.temporada];return `<li class="plan">${p.fotos.map((f,i)=>`<button class="plan-foto" data-a="verplan" data-id="${esc(p.id)}" data-i="${i}" aria-label="Ver en grande: plan de ${t.toLowerCase()}, foto ${i+1}"><img src="${esc(rutaPlan(f))}" alt="" loading="lazy"></button>`).join('')}${p.nota?`<p>${esc(p.nota)}</p>`:''}${gh?`<div class="fila"><select data-plan="${esc(p.id)}" aria-label="Temporada de este plan">${opcionesT(p.temporada)}</select><button class="enlace" data-a="borrarplan" data-id="${esc(p.id)}">Quitar</button></div>`:''}</li>`};
+function vPlanes(){planNuevo=[];const l=planes(),cuantos=t=>l.filter(p=>p.temporada===t).length;if(filtroPlan&&!cuantos(filtroPlan))filtroPlan='';
+  const subir=!puedeSubir()?'':`<form class="caja form" id="subir-plan"><h2>Subir planes</h2>${gh?'':'<p class="falta">Esto es una prueba: lo que subas aquí desaparece al cerrar.</p>'}<div class="par"><div><label for="p-temporada">Temporada</label><select id="p-temporada">${opcionesT(filtroPlan||temporadaDe(new Date()))}</select></div><div><label for="p-fotos">Fotos <small>Si eliges varias, salen juntas como un mismo plan.</small></label><input id="p-fotos" type="file" accept="image/*" multiple></div></div><div class="minis" id="p-ver"></div>
   <div><label for="p-nota">Una nota para Mami <small>Si quieres.</small></label><input id="p-nota" maxlength="300"></div><div class="fila"><button class="boton oscuro">${gh?'Publicar para Mami':'Probar'}</button></div></form>`;
-  return `<div class="cuerpo"><h1 class="solo">Planes Luisa</h1>${subir}${l.length?l.map(p=>`<section class="caja plan" id="plan-${p.semana}"><div class="cabeza"><h2>${rango(p.semana)}</h2>${p.semana===L?'<span class="fecha">Esta semana</span>':''}</div>${p.nota?`<p>${esc(p.nota)}</p>`:''}<div class="plan-fotos">${p.fotos.filter(rutaPlan).map((f,i)=>`<button class="plan-foto" data-a="verplan" data-k="${p.semana}" data-i="${i}" aria-label="Ver en grande la foto ${i+1}"><img src="${esc(rutaPlan(f))}" alt="Plan de Luisa, ${rango(p.semana).toLowerCase()}, foto ${i+1}"></button>`).join('')}</div>${gh?`<p><button class="enlace" data-a="borrarplan" data-k="${p.semana}">Quitar este plan</button></p>`:''}</section>`).join('')
+  const grupos=Object.keys(TEMPORADAS).filter(t=>cuantos(t)&&(!filtroPlan||t===filtroPlan));
+  return `<div class="cuerpo"><h1 class="solo">Planes Luisa</h1>${subir}${l.length?`<div class="filtros">${[['','Todos',l.length],...Object.entries(TEMPORADAS).map(([k,n])=>[k,n,cuantos(k)])].map(([k,n,c])=>`<button class="chip" data-a="filtroplan" data-k="${k}" aria-pressed="${filtroPlan===k}"${c?'':' disabled'}>${n} (${c})</button>`).join('')}</div>
+  ${grupos.map(t=>`<section class="caja temporada"><h2><span class="punto ${t}"></span>${TEMPORADAS[t]}</h2><ul class="planes">${l.filter(p=>p.temporada===t).map(cajaPlan).join('')}</ul></section>`).join('')}`
   :`<div class="caja vacio"><img src="img/paloma-feliz.svg" alt=""><h2>Todavía no hay planes</h2><p>${gh?'Sube el primero aquí arriba.':'Aquí aparecerán los planes de Luisa en cuanto Paloma los suba.'}</p></div>`}</div>`}
 function verGrande(f,t){dlg.className='visor';abrir(t,`<div class="fila"><button class="boton" data-a="zoom" data-n="-1" aria-label="Más pequeño">−</button><button class="boton" data-a="zoom" data-n="1" aria-label="Más grande">+</button><span class="nota-peq">Toca la foto para acercarla.</span></div><div class="lupa"><img src="${esc(rutaPlan(f))}" alt="${esc(t)}" data-a="zoom" data-n="0" style="width:100%"></div>`)}
 
@@ -358,12 +367,13 @@ const A={
     guardar();location.hash='recetas';avisar('Receta borrada.',antes)},
   cancelar(b){ponerLocal(BORRADOR,null);location.hash=b.dataset.id?'receta-'+b.dataset.id:'recetas'},
   sinfoto(){fotoForm='';$('#ver-foto').innerHTML=verFoto();$('#f-foto').value=''},
-  verplan(b){const p=planDe(b.dataset.k);verGrande(p.fotos.filter(rutaPlan)[+b.dataset.i],rango(p.semana))},
+  verplan(b){const p=planDe(b.dataset.id);verGrande(p.fotos[+b.dataset.i],'Plan de '+TEMPORADAS[p.temporada].toLowerCase())},
+  filtroplan(b){filtroPlan=b.dataset.k;repintar(`[data-a=filtroplan][data-k="${filtroPlan}"]`)},
   zoom(b){const i=$('.lupa img'),a=parseInt(i.style.width),n=+b.dataset.n,z=n?Math.min(400,Math.max(100,a+n*60)):a>100?100:220;
     const c=i.parentNode,x=(c.scrollLeft+c.clientWidth/2)/c.scrollWidth,y=(c.scrollTop+c.clientHeight/2)/c.scrollHeight;i.style.width=z+'%';c.scrollTo(x*c.scrollWidth-c.clientWidth/2,y*c.scrollHeight-c.clientHeight/2)},
   quitarfoto(b){planNuevo.splice(+b.dataset.i,1);$('#p-ver').innerHTML=vistas()},
-  async borrarplan(b){const p=planDe(b.dataset.k);if(!await preguntar('Quitar este plan',`El plan ${rango(p.semana).replace('Del','del')} desaparecerá de la web de Mami.`,'Sí, quitarlo'))return;
-    if(await conEspera(b,()=>publicar('Quitar plan',d=>{d.planes=(d.planes||[]).filter(x=>x.semana!==p.semana)}))){p.fotos.forEach(borrarFoto);pintar();avisar(LISTO)}},
+  async borrarplan(b){const p=planDe(b.dataset.id);if(!await preguntar('Quitar este plan','Desaparecerá de la web de Mami.','Sí, quitarlo'))return;
+    if(await conEspera(b,()=>publicar('Quitar plan',d=>{d.planes=(d.planes||[]).filter(x=>!esPlan(x,p.id))}))){p.fotos.forEach(borrarFoto);pintar();avisar(LISTO)}},
   personas(b){E.personas=Math.min(12,Math.max(1,E.personas+ +b.dataset.n));guardar();repintar(`[data-a=personas][data-n="${b.dataset.n}"]`)},
   quitarextra(b){const antes=copiaE(),[e]=paraCambiar(lunes).extra.splice(+b.dataset.i,1);guardar();pintar();avisar(`He quitado: ${e.t}.`,antes)},
   imprimir(b){imprimir(b.dataset.que,b.dataset.id)},
@@ -381,6 +391,8 @@ document.addEventListener('input',e=>{const t=e.target;
   else if(t.form?.id==='form'&&t.type!=='file'){const f=Object.fromEntries(new FormData(t.form));f.id=t.form.dataset.id;ponerLocal(BORRADOR,f)}});
 document.addEventListener('change',async e=>{const t=e.target;
   if(t.id==='archivo'&&t.files[0]){const f=t.files[0];t.value='';return recuperar(f)}
+  if(t.dataset.plan){const id=t.dataset.plan,antes=planDe(id).temporada;t.disabled=true;
+    if(await conEspera(null,()=>publicar('Cambiar temporada',d=>{const p=(d.planes||[]).find(x=>esPlan(x,id));if(p)p.temporada=t.value}))){if(location.hash==='#planes'&&!planNuevo.length)pintar();else t.disabled=false;avisar(LISTO)}else{t.value=antes;t.disabled=false}return}
   if(t.id==='p-fotos'){const fs=[...t.files];t.value='';for(const f of fs)try{planNuevo.push(await reducir(f,1800,.85))}catch{avisar(`No he podido abrir “${f.name}”. Prueba con una foto JPG o PNG.`)}
     if($('#p-ver'))$('#p-ver').innerHTML=vistas();return}
   if(t.id==='f-foto'&&t.files[0]){try{fotoForm=await reducir(t.files[0]);$('#ver-foto').innerHTML=verFoto(fotoForm)}catch{t.value='';avisar('No he podido abrir esa foto. Prueba con otra.')}return}
@@ -393,12 +405,12 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
     try{e.submitter.disabled=true;D=(await traer(cx)).d;gh=cx;ponerLocal(LLAVE,cx);pintar(true);avisar('Conectada.')}catch(x){$('#g-error').textContent=x.message;e.submitter.disabled=false}return}
   if(f.id==='mensajes'){const l=$('#g-mensajes').value.split('\n').map(x=>x.trim()).filter(Boolean).map(deTexto);
     if(await conEspera(e.submitter,()=>publicar('Mensajes',d=>{d.mensajes=l;d.ejemplo=false})))avisar(LISTO);return}
-  if(f.id==='subir-plan'){const k=$('#p-semana').value,nota=$('#p-nota').value.trim(),fs=[...planNuevo];if(!fs.length)return avisar('Elige primero alguna foto del plan.');
-    const pon=(d,rutas)=>{d.planes=Array.isArray(d.planes)?d.planes:[];const p=d.planes.find(x=>x.semana===k);if(p){p.fotos.push(...rutas);if(nota)p.nota=nota}else d.planes.push({semana:k,fotos:rutas,...(nota?{nota}:{})})};
-    if(!gh){if(!enPrueba())return;const rutas=fs.map((u,i)=>{const x=`planes/${k}-${Date.now().toString(36)}${i}.jpg`;nuevas[x]=u;return x});pon(D,rutas);pintar();avisar('Así lo verá Mami.');return}
+  if(f.id==='subir-plan'){const k=$('#p-temporada').value,nota=$('#p-nota').value.trim(),fs=[...planNuevo];if(!fs.length)return avisar('Elige primero alguna foto del plan.');
+    const id='p'+Date.now().toString(36),pon=(d,rutas)=>{d.planes=Array.isArray(d.planes)?d.planes:[];d.planes.push({id,temporada:k,fotos:rutas,...(nota?{nota}:{})})};
+    if(!gh){if(!enPrueba())return;const rutas=fs.map((u,i)=>{const x=`planes/${k}-${Date.now().toString(36)}${i}.jpg`;nuevas[x]=u;return x});pon(D,rutas);filtroPlan='';pintar();avisar('Así lo verá Mami.');return}
     const subidas=[];
-    if(!await conEspera(e.submitter,async()=>{for(const u of fs){const x=await subirFoto('planes',k,u);nuevas[x]=u;subidas.push(x)}await publicar('Plan de la semana',d=>pon(d,subidas))})){subidas.forEach(borrarFoto);return}
-    pintar();avisar(LISTO);return}
+    if(!await conEspera(e.submitter,async()=>{for(const u of fs){const x=await subirFoto('planes',k,u);nuevas[x]=u;subidas.push(x)}await publicar('Plan de Luisa',d=>pon(d,subidas))})){subidas.forEach(borrarFoto);return}
+    filtroPlan='';pintar();avisar(LISTO);return}
   if(f.id!=='form')return;const otraMas=e.submitter?.value==='otra';
   const seguir=()=>{if(!otraMas)location.hash='receta-'+id;else if(location.hash==='#nueva')pintar(true);else location.hash='nueva'};
   const v=Object.fromEntries(new FormData(f)),lineas=s=>s.split('\n').map(x=>x.trim().replace(/^[-•*·]\s*/,'')).filter(Boolean);

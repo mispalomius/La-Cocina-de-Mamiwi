@@ -168,8 +168,11 @@ dialog[open]{display:flex;flex-direction:column;gap:14px}
 .olivo.uno{right:-60px;top:350px;transform:rotate(60deg)}.olivo.dos{left:-86px;bottom:90px;transform:rotate(-8deg)}
 .minis{display:flex;flex-wrap:wrap;gap:12px}.minis:empty{display:none}
 .mini{display:grid;gap:6px;width:120px}.mini img{width:120px;height:150px;object-fit:cover;border-radius:14px}.mini .boton{padding:6px}
-.plan{display:grid;gap:14px}
-.plan-fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start}
+.temporada{display:grid;gap:16px}.temporada h2{display:flex;gap:10px;align-items:center}
+.punto{width:20px;height:20px;border-radius:50%}.primavera{background:#f3a9b5}.verano{background:#f2bf4b}.otono{background:#cf7a45}.invierno{background:#9db9cf}
+.planes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;align-items:start}
+.plan{display:grid;gap:10px}.plan select{flex:1 1 130px;width:auto}
+.chip:disabled{opacity:.55;cursor:default}
 .plan-foto{border:0;padding:0;background:#fff;border-radius:18px;overflow:hidden;cursor:zoom-in;box-shadow:0 2px 8px rgba(130,70,45,.14);min-height:60px;max-width:900px}
 .plan-foto:disabled{padding:24px;cursor:default}
 .plan-foto img{width:100%;display:block}
