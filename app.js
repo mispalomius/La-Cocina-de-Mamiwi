@@ -8,7 +8,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const sinAcentos=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const MOMENTO=['comida','cena'];
-const TIPOS=['Legumbres','Verduras','Pescado','Carne','Huevos','Pasta y arroz','Postres','Otros'];
+const TIPOS=['Legumbres','Verduras','Pescado','Pollo','Carne','Huevos','Pasta y arroz','Postres','Otros'];
 const ICONOS={inicio:'M4 11L12 4L20 11V20H14V14H10V20H4Z',recetas:'M12 6C10 4 6 4 3 5V19C6 18 10 18 12 20C14 18 18 18 21 19V5C18 4 14 4 12 6ZM12 6V20',semana:'M4 6H20V20H4ZM4 10H20M8 3V7M16 3V7',compra:'M5 8H19L20 21H4ZM8.5 8C8.5 2.5 15.5 2.5 15.5 8',mas:'M12 5V19M5 12H19',imprimir:'M7 9V3H17V9M7 18H4V9H20V18H17M7 14H17V21H7Z',cargar:'M12 15V3M7 8L12 3L17 8M4 14V20H20V14',corazon:'M12 20C4 14 3 10 4.5 7C6.5 3.8 10.5 4.5 12 8C13.5 4.5 17.5 3.8 19.5 7C21 10 20 14 12 20Z',reloj:'M12 3.5A8.5 8.5 0 1 0 12 20.5A8.5 8.5 0 1 0 12 3.5M12 7V12L15.5 14',sol:'M12 7.5A4.5 4.5 0 1 0 12 16.5A4.5 4.5 0 1 0 12 7.5M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.4 6.4M17.6 17.6L19 19M19 5L17.6 6.4M6.4 17.6L5 19',luna:'M19 14.5A8 8 0 1 1 10 4.5A6.5 6.5 0 0 0 19 14.5Z',izq:'M15 5L8 12L15 19',der:'M9 5L16 12L9 19'};
 const icono=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONOS[k]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -45,7 +45,7 @@ const FOTO=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
 const texto=(s,n=300)=>typeof s==='string'?s.slice(0,n):'';
 function limpiarReceta(r){return {id:texto(r.id,40).replace(/[^A-Za-z0-9-]/g,''),nombre:texto(r.nombre,120),tipo:TIPOS.includes(r.tipo)?r.tipo:'Otros',
   de:r.de==='paloma'?'paloma':'mama',personas:Math.min(20,Math.max(1,+r.personas||2)),minutos:Math.max(0,+r.minutos||0),
-  ingredientes:(Array.isArray(r.ingredientes)?r.ingredientes:[]).map(x=>texto(x)).filter(Boolean),pasos:(Array.isArray(r.pasos)?r.pasos:[]).map(x=>texto(x,3000)).filter(Boolean),consejo:texto(r.consejo,600),...(RE_FOTO.test(r.foto||'')?{foto:r.foto}:{})}}
+  ingredientes:(Array.isArray(r.ingredientes)?r.ingredientes:[]).map(x=>texto(x)).filter(Boolean),pasos:(Array.isArray(r.pasos)?r.pasos:[]).map(x=>texto(x,3000)).filter(Boolean),consejo:texto(r.consejo,600),desc:texto(r.desc,200),antes:(Array.isArray(r.antes)?r.antes:[]).map(x=>texto(x,600)).filter(Boolean),momento:(Array.isArray(r.momento)?r.momento:[]).filter(x=>MOMENTO.includes(x)),...(RE_FOTO.test(r.foto||'')?{foto:r.foto}:{})}}
 function limpiarEstado(x){
   const s={v:1,semanas:{},recetas:[],personas:Math.min(12,Math.max(1,Math.round(+x.personas)||2)),estrenado:!!x.estrenado};
   s.menus=Object.fromEntries(Object.entries(x.menus||{}).filter(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&Number.isFinite(v)));
@@ -72,6 +72,7 @@ let lunes=lunesDe(new Date()),diaVisto=hoy();
 /* ---------- Lista de la compra ---------- */
 const UNIDADES={g:/^(g|gr|grs|gramos?)$/,kg:/^(kg|kgs|kilos?|kilogramos?)$/,ml:/^(ml|mililitros?)$/,cl:/^cl$/,l:/^(l|litros?)$/};
 const CONTADAS=['cucharada','cucharadita','diente','lata','bote','bolsa','paquete','brik','vaso','taza','puñado','pizca','rebanada','loncha','hoja','rama','ramita','manojo','lomo','filete','rodaja','tarro','trozo','chorrito'];
+const ABREV={cda:'cucharada',cdas:'cucharada',cdta:'cucharadita',cdtas:'cucharadita',cdita:'cucharadita',cditas:'cucharadita'};
 const FRAC={'½':.5,'¼':.25,'¾':.75};
 function partir(linea){
   let s=linea.trim().replace(/^[-•*·]\s*/,''),n=null,u='',m;
@@ -85,19 +86,20 @@ function partir(linea){
   if(n!==null){s=s.slice(m[0].length).trim();
     const w=s.match(/^(\S+?)\.?(?=\s|$)/)?.[1]||'',b=w.toLowerCase();
     for(const k in UNIDADES)if(UNIDADES[k].test(b))u=k;
-    if(!u)u=CONTADAS.find(c=>b===c||b===c+'s')||'';
+    if(!u)u=ABREV[b]||CONTADAS.find(c=>b===c||b===c+'s')||'';
     const resto=u?s.slice(w.length).replace(/^\.?\s*(de\s+)?/i,''):s;
-    if(u&&!resto)u='';else s=resto;
+    if(u&&!resto)u='';else s=resto;s=s.replace(/^de\s+/i,'');
     if(u==='kg'){u='g';n*=1000}if(u==='l'){u='ml';n*=1000}if(u==='cl'){u='ml';n*=10}}
   s=s.replace(/\s*[(,].*$/,'').replace(/\s+al gusto$/i,'').trim();
+  if(/^soja$/i.test(s))s='Salsa de soja';
   return {n,u,nombre:s||linea.trim()}}
 const raiz=s=>sinAcentos(s).split(/\s+/).map(w=>w.length>3?w.replace(/s$/,'').replace(/e$/,''):w).join(' ');
 const BASICO='Mira si te queda';
 const SECCIONES=[
-  [BASICO,/^(sal|aceit|vinagr|pimienta|pimenton|comino|oregano|azafran|canela|laurel|azucar|agua|nuez moscada|especia|curcuma|curry)( |$)/],
-  ['Despensa',/^(caldo|tomat (triturado|frito)|arroz|pasta|espagueti|macarr|fideo|lenteja|garbanzo|alubia|judia blanca|harina|pan |pan$|atun|aceituna|nuec|almendra|salsa|quinoa|cuscu|maiz|miel|levadura|chocolat|avena|pipa)/],
-  ['Fruta y verdura',/^(cebolla|cebolleta|zanahoria|pimiento|ajo|espinaca|patata|limon|perejil|brocoli|coliflor|romero|calabacin|calabaza|judia|alcachofa|tomat|albahaca|puerro|lechuga|champinon|seta|pepino|apio|berenjena|aguacat|manzana|platano|naranja|pera|fresa|jengibr|rucula|canonigo|acelga|repollo|remolacha|boniato|esparrago|guisant|uva|melon|sandia|kiwi|tomillo|cilantro|menta|fruta|verdura|laurel)/],
-  ['Carne y pescado',/^(pollo|muslo|pechuga|pavo|ternera|cerdo|carn|jamon|chorizo|bacon|conejo|cordero|merluza|salmon|bacalao|dorada|lubina|gamba|langostino|calamar|sepia|mejillon|almeja|pescado|sardina|boqueron|ventresca|lomo|filet)/],
+  [BASICO,/^(ajo en polvo|sal|aceit|vinagr|pimienta|pimenton|comino|oregano|azafran|canela|laurel|azucar|agua|nuez moscada|especia|curcuma|curry)( |$)/],
+  ['Despensa',/^(caldo|tomat (triturado|frito)|arroz|pasta|espagueti|macarr|fideo|lenteja|garbanzo|alubia|judia blanca|harina|pan |pan$|atun|aceituna|nuec|almendra|salsa|quinoa|cuscu|maiz|miel|levadura|chocolat|avena|pipa|noodl|semilla|sesamo|pasa( |$)|hummu|tortilla de trigo|tortilla de maiz|soja)/],
+  ['Fruta y verdura',/^(cebolla|cebolleta|zanahoria|pimiento|ajo|espinaca|patata|limon|perejil|brocoli|coliflor|romero|calabacin|calabaza|judia|alcachofa|tomat|albahaca|puerro|lechuga|champinon|seta|pepino|apio|berenjena|aguacat|manzana|platano|naranja|pera|fresa|jengibr|rucula|canonigo|acelga|repollo|remolacha|boniato|esparrago|guisant|uva|melon|sandia|kiwi|tomillo|cilantro|menta|fruta|verdura|batata|lima( |$)|col( |$)|mezcla de lechuga|mango|edamam)/],
+  ['Carne y pescado',/^(pollo|muslo|pechuga|pavo|ternera|cerdo|carn|jamon|chorizo|bacon|conejo|cordero|merluza|salmon|bacalao|dorada|lubina|gamba|langostino|calamar|sepia|mejillon|almeja|pescado|sardina|boqueron|ventresca|lomo|filet|contramuslo|hamburguesa|albondiga)/],
   ['Huevos y lácteos',/^(huevo|lech|queso|quesito|yogur|nata|mantequilla|requeson)/],
   ['Otras cosas',/./]];
 const ORDEN=['Fruta y verdura','Carne y pescado','Huevos y lácteos','Despensa','Otras cosas','Mira si te queda'];
@@ -144,7 +146,7 @@ function vInicio(){
   const prox=[1,2,3,4,5].map(n=>{const k=mas(hoy(),n),D2=deClave(k),l=lunesDe(D2),i=(D2.getDay()+6)%7,p=semana(l).platos[i];
     return `<li><b class="${TONO[i%3]}">${DIAS[i].slice(0,3)}</b><span>${[0,1].map(m=>p[m].length?p[m].map(x=>esc(nombre(x))).join(', '):`<button class="enlace" data-a="proxelegir" data-l="${l}" data-d="${i}" data-m="${m}">Elegir ${MOMENTO[m]}</button>`).join('<br>')}</span></li>`}).join('');
   const g=compraDe(L).filter(([s])=>s!==BASICO).flatMap(([s,l])=>l.map(c=>({...c,tipo:'hecho'}))),cosas=[...w.extra.map((e,i)=>({clave:String(i),nombre:e.t,ok:e.ok,tipo:'extra'})),...g].sort((a,b)=>a.ok-b.ok);
-  const favs=todas().sort((a,b)=>E.favoritas.includes(b.id)-E.favoritas.includes(a.id)).slice(0,4);
+  const favs=todas().sort((a,b)=>E.favoritas.includes(b.id)-E.favoritas.includes(a.id)||!!rutaFoto(b)-!!rutaFoto(a)).slice(0,4);
   return `<header class="portada"><div><img class="heroe" src="img/paloma-cocina.svg" alt="Paloma con delantal y cuchara de madera"><div class="bocadillo"><h1>${saludo}, mamá!</h1><p>${esc(frase)}</p></div><a class="papelito" href="#semana"><b>Tu semana</b><span>${puestas} de 14 comidas elegidas</span><i><i style="width:${puestas/14*100}%"></i></i></a></div></header>
   <div class="cuerpo rejilla">${menuNuevo(L)?`<div class="todo">${ofertaDe(L)}</div>`:''}<section class="caja">${titulo('corazon','Hoy en tu cocina',`<span class="fecha">${DIAS[d]}, ${new Date().getDate()} de ${mes(new Date())}</span>`)}<div class="hoy">${plato(0)}${plato(1)}</div></section>
   <section class="caja">${titulo('semana','Próximos días')}<ul class="proximos">${prox}</ul></section>
@@ -179,8 +181,8 @@ function vRecetas(){const usados=TIPOS.filter(t=>todas().some(r=>r.tipo===t));
   <div id="tarjetas">${tarjetas()}</div></div>`}
 function vReceta(id){const r=receta(id);
   if(!r)return `<div class="cuerpo"><div class="caja vacio"><h1>Esta receta ya no está</h1><a class="boton oscuro" href="#recetas">Ver las recetas</a></div></div>`;
-  return `<div class="cuerpo"><p class="volver"><a href="#recetas">${icono('izq')}Recetas</a></p><div class="receta-cab"><div class="grande">${foto(r)}</div><div><h1>${esc(r.nombre)}</h1><p>${esc(r.tipo)}, para ${r.personas} ${r.personas===1?'persona':'personas'}${r.minutos?`, unos ${r.minutos} minutos`:''}</p><div class="fila"><button class="boton oscuro" data-a="poner" data-id="${esc(id)}">${icono('semana')}Poner en mi semana</button><button class="boton" data-a="imprimir" data-que="receta" data-id="${esc(id)}">${icono('imprimir')}Imprimir</button><a class="boton" href="#editar-${esc(id)}">${rutaFoto(r)?'Cambiar':'Cambiar o poner foto'}</a></div></div></div>
-  <article class="caja hoja"><section><h2>Ingredientes</h2><ul class="ing">${r.ingredientes.map(i=>`<li>${esc(i)}</li>`).join('')||'<li>Sin apuntar</li>'}</ul></section><section><h2>Cómo se hace</h2>${r.pasos.length?`<ol>${r.pasos.map(p=>`<li><span>${esc(p)}</span></li>`).join('')}</ol>`:'<p>Sin apuntar</p>'}</section></article>
+  return `<div class="cuerpo"><p class="volver"><a href="#recetas">${icono('izq')}Recetas</a></p><div class="receta-cab"><div class="grande">${foto(r)}</div><div><h1>${esc(r.nombre)}</h1><p>${esc(r.tipo)}, para ${r.personas} ${r.personas===1?'persona':'personas'}${r.minutos?`, unos ${r.minutos} minutos`:''}</p>${r.desc?`<p>${esc(r.desc)}</p>`:''}<div class="fila"><button class="boton oscuro" data-a="poner" data-id="${esc(id)}">${icono('semana')}Poner en mi semana</button><button class="boton" data-a="imprimir" data-que="receta" data-id="${esc(id)}">${icono('imprimir')}Imprimir</button><a class="boton" href="#editar-${esc(id)}">${rutaFoto(r)?'Cambiar':'Cambiar o poner foto'}</a></div></div></div>
+  <article class="caja hoja"><section><h2>Ingredientes</h2><ul class="ing">${r.ingredientes.map(i=>`<li>${esc(i)}</li>`).join('')||'<li>Sin apuntar</li>'}</ul></section><section>${r.antes?.length?`<h2>Antes de empezar</h2><ul class="ing antes">${r.antes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><br>`:''}<h2>Cómo se hace</h2>${r.pasos.length?`<ol>${r.pasos.map(p=>`<li><span>${esc(p)}</span></li>`).join('')}</ol>`:'<p>Sin apuntar</p>'}</section></article>
   ${r.consejo?nota(r.de==='mama'?'El truco de mamá':'El truco de Paloma',r.consejo,r.de==='mama'?'mama-cara':'paloma-feliz'):''}<p><button class="enlace" data-a="borrar" data-id="${esc(id)}">Borrar receta</button></p></div>`}
 
 let fotoForm=null; // null: sin cambios, '': quitar, 'data:…': nueva
@@ -189,14 +191,16 @@ const leerLocal=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return 
 const ponerLocal=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let nombreNuevo='';
 function vForm(id){const r=id?receta(id):null;if(id&&!r)return vReceta(id);
-  fotoForm=null;const b=leerLocal(BORRADOR),v=b&&b.id===(id||'')&&!nombreNuevo?b:{nombre:r?.nombre||nombreNuevo,tipo:r?.tipo,de:r?.de||(gh?'paloma':'mama'),personas:r?.personas||2,minutos:r?.minutos||'',ingredientes:r?.ingredientes.join('\n'),pasos:r?.pasos.join('\n'),consejo:r?.consejo};nombreNuevo='';
+  fotoForm=null;const b=leerLocal(BORRADOR),v=b&&b.id===(id||'')&&!nombreNuevo?b:{nombre:r?.nombre||nombreNuevo,tipo:r?.tipo,de:r?.de||(gh?'paloma':'mama'),personas:r?.personas||2,minutos:r?.minutos||'',ingredientes:r?.ingredientes.join('\n'),pasos:r?.pasos.join('\n'),consejo:r?.consejo,desc:r?.desc,antes:r?.antes?.join('\n')};nombreNuevo='';
   return `<div class="cuerpo"><h1 class="solo">${r?'Cambiar receta':'Añadir una receta'}</h1><form class="caja form" id="form" data-id="${esc(id||'')}" novalidate>
   <div class="form-foto"><div id="ver-foto">${verFoto(r&&rutaFoto(r))}</div><div><label for="f-foto">Foto del plato</label><input id="f-foto" type="file" accept="image/*"><small>Puedes dejarla para otro día.</small></div></div>
   <div><label for="f-nombre">Nombre del plato</label><input id="f-nombre" name="nombre" maxlength="120" value="${esc(v.nombre)}"></div>
+  <div><label for="f-desc">En una frase <small>Si quieres.</small></label><input id="f-desc" name="desc" maxlength="200" value="${esc(v.desc)}"></div>
   <fieldset><legend>¿De quién es la receta?</legend><div class="fila">${[['mama','De mamá'],['paloma','De Paloma']].map(([k,t])=>`<label class="quien"><input type="radio" name="de" value="${k}"${v.de===k?' checked':''}><img src="img/${k}-cara.svg" alt="">${t}</label>`).join('')}</div></fieldset>
   <div class="tres"><div><label for="f-tipo">Tipo</label><select id="f-tipo" name="tipo">${TIPOS.map(t=>`<option${t===v.tipo?' selected':''}>${t}</option>`).join('')}</select></div><div><label for="f-personas">Personas</label><input id="f-personas" name="personas" type="number" inputmode="numeric" min="1" max="20" value="${esc(v.personas)}"></div><div><label for="f-minutos">Minutos</label><input id="f-minutos" name="minutos" type="number" inputmode="numeric" min="0" value="${esc(v.minutos)}"></div></div>
   <div class="par"><div><label for="f-ing">Ingredientes <small>Uno en cada línea. Así van solos a la lista de la compra.</small></label><textarea id="f-ing" name="ingredientes" rows="8" placeholder="200 g de arroz&#10;2 tomates&#10;Sal">${esc(v.ingredientes)}</textarea></div>
   <div><label for="f-pasos">Cómo se hace <small>Un paso en cada línea.</small></label><textarea id="f-pasos" name="pasos" rows="8">${esc(v.pasos)}</textarea></div></div>
+  <div><label for="f-antes">Antes de empezar <small>Descongelar, marinar… Si hace falta.</small></label><textarea id="f-antes" name="antes" rows="2">${esc(v.antes)}</textarea></div>
   <div><label for="f-consejo">Un truco <small>Si quieres.</small></label><textarea id="f-consejo" name="consejo" rows="2">${esc(v.consejo)}</textarea></div>
   <p class="error" id="error" role="alert"></p>
   <div class="fila"><button class="boton oscuro" type="submit">${gh?'Publicar para mamá':'Guardar receta'}</button><button class="boton" type="submit" value="otra">${gh?'Publicar':'Guardar'} y añadir otra</button><button class="enlace" type="button" data-a="cancelar" data-id="${esc(id||'')}">Cancelar</button></div></form></div>`}
@@ -250,10 +254,11 @@ async function traer(cx){const x=await api(DATOS,{},cx);try{const d=JSON.parse(d
 // Lee lo último publicado, aplica el cambio y lo sube. Si alguien publicó a la vez, repite.
 async function publicar(que,cambio){
   for(let n=0;;n++){const {d,sha}=await traer();cambio(d);
-    try{await api(DATOS,{method:'PUT',body:JSON.stringify({message:que,content:a64(JSON.stringify(d,null,1)),sha})});D=d;$('#ejemplo').hidden=!D.ejemplo;return}
+    try{await api(DATOS,{method:'PUT',body:JSON.stringify({message:que,content:a64(JSON.stringify(d,null,1)),sha})});D=d;notaEjemplo();return}
     catch(e){if(n<2&&(e.status===409||e.status===422))continue;throw e}}}
 async function subirFoto(id,url){const ruta=`fotos/${id}-${Date.now().toString(36)}.jpg`;await api('/contents/'+ruta,{method:'PUT',body:JSON.stringify({message:'Foto de receta',content:url.split(',')[1]})});return ruta}
 async function borrarFoto(ruta){if(!RE_FOTO.test(ruta||''))return;try{const x=await api('/contents/'+ruta);await api('/contents/'+ruta,{method:'DELETE',body:JSON.stringify({message:'Quitar foto',sha:x.sha})})}catch(e){console.error(e)}}
+const notaEjemplo=()=>{$('#ejemplo').hidden=!D.ejemplo;$('#ejemplo').textContent='Los mensajes de Paloma son de ejemplo.'};
 const LISTO='Publicado. Mamá lo verá en un par de minutos.';
 async function conEspera(b,f){const t=b?.textContent;if(b){b.disabled=true;b.textContent='Publicando…'}
   try{await f();return true}catch(e){console.error(e);avisar(e instanceof Fallo?e.message:'No se ha podido publicar. No se ha perdido nada: vuelve a intentarlo.');return false}finally{if(b?.isConnected){b.disabled=false;b.textContent=t}}}
@@ -271,7 +276,7 @@ function vPaloma(){
   <p>Conectada a ${esc(gh.repo)}. Lo que publiques lo verá cualquiera que tenga la dirección de la web.</p>
   <section class="caja form"><h2>Publicar</h2><div class="fila"><a class="boton rosa" href="#nueva">${icono('mas')}Añadir una receta</a><a class="boton rosa" href="#cargar">${icono('cargar')}Cargar la semana</a></div></section>
   <form class="caja form" id="mensajes"><div><label for="g-mensajes">Mensajes para mamá <small>Uno en cada línea. Sale uno distinto cada día. Para una fecha concreta, empieza así: 14/02/2027: ¡Feliz día!</small></label><textarea id="g-mensajes" rows="10">${esc(D.mensajes.map(enTexto).join('\n'))}</textarea></div><div class="fila"><button class="boton oscuro">Publicar mensajes</button></div></form>
-  ${D.ejemplo?'<section class="caja form"><h2>Empezar con lo tuyo</h2><p>Quita las recetas y el menú de ejemplo cuando ya tengas algunas tuyas. Los mensajes los cambias arriba.</p><div class="fila"><button class="boton" data-a="sinejemplos">Quitar los ejemplos</button></div></section>':''}</div>`}
+  ${D.recetas.some(r=>r.ejemplo)?'<section class="caja form"><h2>Recetas de ejemplo</h2><p>Son las que no tienen foto y venían como muestra. Puedes quitarlas todas a la vez. Las que hayas cambiado tú se quedan.</p><div class="fila"><button class="boton" data-a="sinejemplos">Quitar los ejemplos</button></div></section>':''}</div>`}
 
 /* ---------- La compra ---------- */
 const filaCompra=(c,a,extra='')=>`<li class="cosa"><label><input type="checkbox" data-c="${a}" value="${esc(c.clave)}"${c.ok?' checked':''}><span>${esc(c.nombre)}</span><em>${esc(c.cuanto||'')}</em></label>${extra}</li>`;
@@ -308,7 +313,8 @@ function abrir(titulo,cuerpo){dlg.innerHTML=`<div class="dcab"><h2 id="dlg-t">${
 const preguntar=(t,cuerpo,si)=>new Promise(ok=>{abrir(t,`<p>${esc(cuerpo)}</p><div class="fila"><button class="boton oscuro" id="d-si">${esc(si)}</button><button class="boton" data-a="cerrar">No, dejarlo</button></div>`);
   let r=false;$('#d-si').onclick=()=>{r=true;dlg.close()};dlg.addEventListener('close',()=>ok(r),{once:true})});
 let destino=null,buscaD='';
-function opciones(){const q=sinAcentos(buscaD),l=todas().filter(r=>!q||sinAcentos(r.nombre+' '+r.tipo+' '+r.ingredientes.join(' ')).includes(q));
+const va=r=>!r.momento?.length||r.momento.includes(MOMENTO[destino.m])?1:0;
+function opciones(){const q=sinAcentos(buscaD),l=todas().filter(r=>!q||sinAcentos(r.nombre+' '+r.tipo+' '+r.ingredientes.join(' ')).includes(q)).sort((a,b)=>va(b)-va(a));
   return (buscaD.trim()?`<button class="plato" data-a="libre">${foto()}<span>Apuntar “${esc(buscaD.trim())}” <small>Sin receta</small></span></button>`:'')+l.map(r=>`<button class="plato" data-a="escoger" data-id="${esc(r.id)}">${foto(r)}<span>${esc(r.nombre)}<small>${esc(r.tipo)}</small></span></button>`).join('')}
 function abrirElegir(d,m,i=null){destino={d,m,i};buscaD='';
   abrir(`${DIAS[d]}, ${MOMENTO[m]}`,`<input id="d-busca" type="search" placeholder="Busca, o escribe lo que quieras" aria-label="Buscar o escribir un plato"><div class="elegir" id="d-lista">${opciones()}</div>`)}
@@ -320,7 +326,7 @@ const enPrueba=()=>!!window.claude||window.self!==window.top; // dentro de la vi
 function papel(que,id){const p=$('#papel');p.className=que==='semana'?'':'vertical';const w=semana(lunes);
   if(que==='semana')p.innerHTML=`<div class="p-cab"><h1>El menú de la semana</h1><p>${rango(lunes)}</p></div><table class="p-sem"><thead><tr><th></th><th>Comida</th><th>Cena</th></tr></thead><tbody>${DIAS.map((n,d)=>`<tr><th>${n}</th>${[0,1].map(m=>`<td>${w.platos[d][m].map(x=>esc(nombre(x))).join('<br>')}</td>`).join('')}</tr>`).join('')}</tbody></table><div class="p-pie"><img src="img/paloma-cocina.svg" alt=""><p>${esc(mensaje())}<br>Paloma</p></div>`;
   if(que==='compra')p.innerHTML=`<div class="p-cab"><h1>La compra</h1><p>${rango(lunes)}</p></div><div class="p-lista">${[...(w.extra.length?[['Apuntado a mano',w.extra.map(e=>({nombre:e.t,ok:e.ok}))]]:[]),...compraDe(lunes)].map(([s,l])=>[s,l.filter(c=>!c.ok)]).filter(([,l])=>l.length).map(([s,l])=>`<section><h3>${s}</h3><ul>${l.map(c=>`<li><span>${esc(c.nombre)}${c.cuanto?`: ${esc(c.cuanto)}`:''}</span></li>`).join('')}</ul></section>`).join('')}</div>`;
-  if(que==='receta'){const r=receta(id);p.innerHTML=`<div class="p-rec"><h1>${esc(r.nombre)}</h1><p>Para ${r.personas} ${r.personas===1?'persona':'personas'}</p><h2>Ingredientes</h2><ul class="ing">${r.ingredientes.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><h2>Cómo se hace</h2><ol>${r.pasos.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${r.consejo?`<h2>El truco de ${r.de==='mama'?'mamá':'Paloma'}</h2><p>${esc(r.consejo)}</p>`:''}</div>`}}
+  if(que==='receta'){const r=receta(id);p.innerHTML=`<div class="p-rec"><h1>${esc(r.nombre)}</h1><p>Para ${r.personas} ${r.personas===1?'persona':'personas'}</p><h2>Ingredientes</h2><ul class="ing">${r.ingredientes.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${r.antes?.length?`<h2>Antes de empezar</h2><p>${r.antes.map(esc).join('<br>')}</p>`:''}<h2>Cómo se hace</h2><ol>${r.pasos.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${r.consejo?`<h2>El truco de ${r.de==='mama'?'mamá':'Paloma'}</h2><p>${esc(r.consejo)}</p>`:''}</div>`}}
 async function imprimir(que,id){
   if(enPrueba())return abrir('Imprimir','<p>En esta versión de prueba el botón de imprimir está apagado. Funcionará cuando la web tenga su propia dirección.</p>');
   papel(que,id);await Promise.all([...$('#papel').querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));print()}
@@ -382,8 +388,8 @@ const A={
   quitarextra(b){const antes=copiaE(),[e]=paraCambiar(lunes).extra.splice(+b.dataset.i,1);guardar();pintar();avisar(`He quitado: ${e.t}.`,antes)},
   imprimir(b){imprimir(b.dataset.que,b.dataset.id)},
   async desconectar(){if(!await preguntar('Desconectar GitHub','Se borrará la llave de este navegador. Lo publicado sigue en la web.','Sí, desconectar'))return;gh=null;ponerLocal(LLAVE,null);pintar(true)},
-  async sinejemplos(b){if(!await preguntar('Quitar los ejemplos','Se quitarán de la web las recetas y el menú de ejemplo. Las tuyas se quedan.','Sí, quitarlos'))return;
-    if(await conEspera(b,()=>publicar('Quitar ejemplos',d=>{const n=new Map(d.recetas.filter(r=>r.ejemplo).map(r=>[r.id,r.nombre]));d.recetas=d.recetas.filter(r=>!r.ejemplo);d.menus=d.menus.filter(m=>m.semana);for(const m of d.menus)m.dias=m.dias.map(x=>x.map(l=>l.map(p=>n.get(p)||p)));d.ejemplo=false}))){pintar();avisar(LISTO)}},
+  async sinejemplos(b){if(!await preguntar('Quitar los ejemplos','Se quitarán de la web las recetas de ejemplo. Las tuyas se quedan.','Sí, quitarlos'))return;
+    if(await conEspera(b,()=>publicar('Quitar ejemplos',d=>{const n=new Map(d.recetas.filter(r=>r.ejemplo).map(r=>[r.id,r.nombre]));d.recetas=d.recetas.filter(r=>!r.ejemplo);d.menus=d.menus.filter(m=>m.semana);for(const m of d.menus)m.dias=m.dias.map(x=>x.map(l=>l.map(p=>n.get(p)||p)))}))){pintar();avisar(LISTO)}},
   imprimirmenu(){imprimir('semana')},
   copia:guardarCopia,recuperar(){$('#archivo').click()}
 };
@@ -410,7 +416,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
     if(!/^[\w.-]+\/[\w.-]+$/.test(cx.repo)||!cx.llave){$('#g-error').textContent='Faltan datos: escribe usuario/repositorio y tu llave.';return}
     try{e.submitter.disabled=true;D=(await traer(cx)).d;gh=cx;ponerLocal(LLAVE,cx);pintar(true);avisar('Conectada.')}catch(x){$('#g-error').textContent=x.message;e.submitter.disabled=false}return}
   if(f.id==='mensajes'){const l=$('#g-mensajes').value.split('\n').map(x=>x.trim()).filter(Boolean).map(deTexto);
-    if(await conEspera(e.submitter,()=>publicar('Mensajes',d=>{d.mensajes=l})))avisar(LISTO);return}
+    if(await conEspera(e.submitter,()=>publicar('Mensajes',d=>{d.mensajes=l;d.ejemplo=false})))avisar(LISTO);return}
   if(f.id==='carga'){const antes=copiaE(),campos=[...f.querySelectorAll('[data-campo]')].map(x=>aPlatos(x.value));
     if(gh){const k=lunes;if(!campos.flat().length)return avisar('La semana está vacía. Escribe algún plato.');
       // Solo se publican enlaces a recetas que ya están publicadas; el resto va con su nombre
@@ -424,7 +430,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   const seguir=()=>{if(!otraMas)location.hash='receta-'+id;else if(location.hash==='#nueva')pintar(true);else location.hash='nueva'};
   const v=Object.fromEntries(new FormData(f)),lineas=s=>s.split('\n').map(x=>x.trim().replace(/^[-•*·]\s*/,'')).filter(Boolean);
   if(!v.nombre.trim()){$('#error').textContent='Ponle un nombre al plato.';$('#f-nombre').focus();return}
-  const id=f.dataset.id||'m'+Date.now().toString(36),r=limpiarReceta({...v,id,nombre:v.nombre.trim(),ingredientes:lineas(v.ingredientes),pasos:lineas(v.pasos)});
+  const id=f.dataset.id||'m'+Date.now().toString(36),r=limpiarReceta({...v,id,nombre:v.nombre.trim(),ingredientes:lineas(v.ingredientes),pasos:lineas(v.pasos),antes:lineas(v.antes),momento:receta(id)?.momento});
   if(gh){const vieja=D.recetas.find(x=>x.id===id);let ruta=fotoForm===''?'':r.foto||vieja?.foto||'';const nueva=fotoForm||(fotoForm===null&&fotos[id])||null;
     const bien=await conEspera(e.submitter,async()=>{if(nueva)ruta=await subirFoto(id,nueva);const lista={...r,...(ruta?{foto:ruta}:{})};if(!ruta)delete lista.foto;
       await publicar('Receta: '+r.nombre,d=>{const k=d.recetas.findIndex(x=>x.id===id);k<0?d.recetas.unshift(lista):d.recetas[k]=lista;for(const m of d.menus)m.dias=m.dias.map(x=>x.map(l=>l.map(p=>raiz(p)===raiz(r.nombre)?id:p)))})});
@@ -450,6 +456,8 @@ $('#nav').innerHTML=[['inicio','Inicio'],['recetas','Recetas'],['semana','Mi sem
     if(gh)try{D=(await traer()).d}catch(e){avisar(e.message)}}
   catch(e){console.error(e);avisar('No he podido traer las recetas de Paloma. Mira si tienes internet.')}
   try{bd=await abrirBD();const x=await leer();if(x.estado)E=limpiarEstado(x.estado);for(const k in x)if(k.startsWith('foto:'))fotos[k.slice(5)]=x[k];navigator.storage?.persist?.().catch(()=>{})}catch(e){console.error(e)}
-  if(D.ejemplo){$('#ejemplo').hidden=false;if(!E.estrenado&&!gh&&D.menus.some(m=>!m.semana)){E.estrenado=true;if(vacia(lunes))paraCambiar(lunes).platos=menuAPlatos(D.menus.find(m=>!m.semana));guardar()}}
+  // La primera versión empezaba con una semana de ejemplo: se quita una sola vez
+  if(E.estrenado){for(const w of Object.values(E.semanas)){w.platos=nuevaSemana().platos;w.hecho={}}E.estrenado=false;guardar()}
+  notaEjemplo();
   carga=leerLocal(CARGA);pintar();
 })();

@@ -26,402 +26,544 @@
    "texto": "Un chorrito de limón al final le alegra la vida a casi cualquier plato. Y tú a mí."
   }
  ],
- "menus": [
-  {
-   "id": "ejemplo",
-   "semana": null,
-   "nombre": "Una semana de ejemplo",
-   "dias": [
-    [
-     [
-      "lentejas-verduras"
-     ],
-     [
-      "tortilla-patatas"
-     ]
-    ],
-    [
-     [
-      "merluza-horno"
-     ],
-     [
-      "crema-calabaza"
-     ]
-    ],
-    [
-     [
-      "arroz-verduras"
-     ],
-     [
-      "ensalada-atun"
-     ]
-    ],
-    [
-     [
-      "pollo-limon"
-     ],
-     [
-      "crema-calabacin"
-     ]
-    ],
-    [
-     [
-      "garbanzos-espinacas"
-     ],
-     [
-      "tortilla-calabacin"
-     ]
-    ],
-    [
-     [
-      "pasta-tomate"
-     ],
-     [
-      "ensalada-templada"
-     ]
-    ],
-    [
-     [],
-     []
-    ]
-   ]
-  }
- ],
+ "menus": [],
  "recetas": [
   {
-   "id": "lentejas-verduras",
-   "nombre": "Lentejas con verduras",
-   "tipo": "Legumbres",
-   "personas": 2,
-   "minutos": 50,
-   "ingredientes": [
-    "160 g de lentejas pardinas",
-    "1 cebolla",
-    "2 zanahorias",
-    "1 pimiento verde",
-    "2 dientes de ajo",
-    "1 hoja de laurel",
-    "1 cucharadita de pimentón dulce",
-    "Aceite de oliva",
-    "Sal"
-   ],
-   "pasos": [
-    "Pica la cebolla, el ajo, el pimiento y las zanahorias.",
-    "Sofríe todo en una olla con un poco de aceite unos 10 minutos, a fuego suave.",
-    "Aparta un momento del fuego, añade el pimentón y remueve.",
-    "Echa las lentejas y el laurel, y cubre con agua fría dos dedos por encima.",
-    "Cuece a fuego suave unos 35 minutos, hasta que estén tiernas. Pon la sal al final."
-   ],
-   "consejo": "Haz el doble y congela la mitad. De un día para otro están todavía mejor.",
-   "ejemplo": true
-  },
-  {
-   "id": "garbanzos-espinacas",
-   "nombre": "Garbanzos con espinacas",
-   "tipo": "Legumbres",
-   "personas": 2,
-   "minutos": 25,
-   "ingredientes": [
-    "1 bote de garbanzos cocidos",
-    "300 g de espinacas",
-    "2 dientes de ajo",
-    "200 g de tomate triturado",
-    "1 cucharadita de pimentón dulce",
-    "1 cucharadita de comino",
-    "Aceite de oliva",
-    "Sal"
-   ],
-   "pasos": [
-    "Dora los ajos laminados en una cazuela con aceite.",
-    "Añade el pimentón y el comino, remueve y echa enseguida el tomate. Deja que se haga 10 minutos.",
-    "Incorpora las espinacas y espera a que bajen.",
-    "Añade los garbanzos escurridos y medio vaso de agua. Cuece 8 minutos más y prueba de sal."
-   ],
-   "consejo": "Si aplastas unos pocos garbanzos con el tenedor, la salsa espesa sola.",
-   "ejemplo": true
-  },
-  {
-   "id": "merluza-horno",
-   "nombre": "Merluza al horno",
-   "tipo": "Pescado",
-   "personas": 2,
-   "minutos": 40,
-   "ingredientes": [
-    "2 lomos de merluza",
-    "2 patatas",
-    "1 cebolla",
-    "1 limón",
-    "Perejil",
-    "Aceite de oliva",
-    "Sal"
-   ],
-   "pasos": [
-    "Calienta el horno a 200 grados.",
-    "Corta las patatas y la cebolla en rodajas finas. Ponlas en la bandeja con aceite y sal, y hornea 25 minutos.",
-    "Coloca la merluza encima, con unas rodajas de limón y un hilo de aceite.",
-    "Hornea de 8 a 10 minutos más, hasta que el pescado se separe en lascas. Termina con perejil."
-   ],
-   "consejo": "Corta las patatas muy finitas. Es el secreto para que todo acabe a la vez.",
-   "ejemplo": true
-  },
-  {
-   "id": "salmon-plancha",
-   "nombre": "Salmón a la plancha con brócoli",
-   "tipo": "Pescado",
+   "id": "tallarines-de-arroz-con-pollo-y-verduras",
+   "nombre": "Tallarines de arroz con pollo y verduras",
+   "desc": "Delicia!",
+   "tipo": "Pasta y arroz",
+   "de": "paloma",
    "personas": 2,
    "minutos": 20,
+   "momento": [
+    "comida"
+   ],
    "ingredientes": [
-    "2 lomos de salmón",
-    "1 brócoli",
-    "1 diente de ajo",
-    "1 limón",
-    "Aceite de oliva",
-    "Sal"
+    "100g de noodles de arroz",
+    "Contramuslos de Pollo",
+    "Champiñones",
+    "Zanahoria",
+    "Puerro",
+    "Calabacín",
+    "Soja"
    ],
+   "antes": [],
    "pasos": [
-    "Cuece el brócoli en ramitos 5 minutos y escúrrelo.",
-    "Pon el salmón en la plancha caliente, primero por el lado de la piel, unos 4 minutos. Dale la vuelta y déjalo 2 o 3 más.",
-    "Saltea el brócoli con el ajo picado.",
-    "Sirve con unas gotas de limón."
+    "Picar las verduras y pasarlas por la sartén.",
+    "Hervimos agua y metemos los noodles el tiempo necesario.",
+    "Hacer los contramuslos mientras en sartén, que doren bien y luego trocearlos.",
+    "Mezclamos todo en la sartén e incorporamos la salsa de soja"
    ],
-   "consejo": "No muevas el salmón mientras se dora. Se despega solo cuando está listo.",
-   "ejemplo": true
+   "consejo": "Decorar con semillas de sésamo!!",
+   "foto": "fotos/tallarines-de-arroz-con-pollo-y-verduras.jpg"
   },
   {
-   "id": "pollo-limon",
-   "nombre": "Pollo al limón",
-   "tipo": "Carne",
-   "personas": 2,
-   "minutos": 55,
-   "ingredientes": [
-    "4 muslos de pollo",
-    "2 limones",
-    "3 dientes de ajo",
-    "2 patatas",
-    "1 rama de romero",
-    "Aceite de oliva",
-    "Sal",
-    "Pimienta"
-   ],
-   "pasos": [
-    "Calienta el horno a 200 grados.",
-    "Pon en una bandeja las patatas en gajos y el pollo con sal, pimienta, aceite, los ajos y el romero.",
-    "Riega con el zumo de un limón y añade el otro en rodajas.",
-    "Hornea unos 45 minutos y dale la vuelta a mitad. El pollo está hecho cuando al pincharlo el jugo sale transparente."
-   ],
-   "consejo": "Con lo que sobre, al día siguiente tienes una ensalada estupenda.",
-   "ejemplo": true
-  },
-  {
-   "id": "pavo-verduras",
-   "nombre": "Pavo salteado con verduras",
-   "tipo": "Carne",
-   "personas": 2,
-   "minutos": 25,
-   "ingredientes": [
-    "300 g de pechuga de pavo",
-    "1 pimiento rojo",
-    "1 calabacín",
-    "1 cebolla",
-    "2 cucharadas de salsa de soja",
-    "Aceite de oliva"
-   ],
-   "pasos": [
-    "Corta el pavo y las verduras en tiras.",
-    "Saltea las verduras a fuego fuerte 6 minutos y resérvalas.",
-    "En la misma sartén, dora el pavo hasta que no quede rosado por dentro.",
-    "Junta todo, añade la soja y saltea un minuto más."
-   ],
-   "consejo": "La soja ya lleva sal, así que prueba antes de añadir más.",
-   "ejemplo": true
-  },
-  {
-   "id": "arroz-verduras",
-   "nombre": "Arroz con verduras",
-   "tipo": "Pasta y arroz",
-   "personas": 2,
-   "minutos": 40,
-   "ingredientes": [
-    "160 g de arroz redondo",
-    "1 pimiento rojo",
-    "100 g de judías verdes",
-    "1 alcachofa",
-    "100 g de tomate triturado",
-    "450 ml de caldo de verduras",
-    "1 pizca de azafrán",
-    "Aceite de oliva",
-    "Sal"
-   ],
-   "pasos": [
-    "Sofríe las verduras troceadas con aceite unos 10 minutos.",
-    "Añade el tomate y deja que pierda el agua.",
-    "Echa el arroz y el azafrán, y remueve un minuto.",
-    "Vierte el caldo caliente y cuece 18 minutos sin remover. Deja reposar 5 minutos tapado con un paño."
-   ],
-   "consejo": "Una vez echado el caldo, ¡ni tocarlo! Las manos quietas.",
-   "ejemplo": true
-  },
-  {
-   "id": "pasta-tomate",
-   "nombre": "Pasta con tomate y albahaca",
-   "tipo": "Pasta y arroz",
-   "personas": 2,
-   "minutos": 25,
-   "ingredientes": [
-    "180 g de espaguetis",
-    "4 tomates",
-    "2 dientes de ajo",
-    "1 puñado de albahaca",
-    "30 g de queso parmesano",
-    "Aceite de oliva",
-    "Sal"
-   ],
-   "pasos": [
-    "Dora los ajos con aceite, añade los tomates troceados y sal, y deja que se haga la salsa unos 15 minutos.",
-    "Cuece la pasta el tiempo que diga el paquete.",
-    "Mezcla la pasta con la salsa y un poco del agua de cocerla.",
-    "Termina con la albahaca y el queso rallado."
-   ],
-   "consejo": "Guarda siempre medio vaso del agua de la pasta. Hace magia con la salsa.",
-   "ejemplo": true
-  },
-  {
-   "id": "tortilla-patatas",
-   "nombre": "Tortilla de patatas",
-   "tipo": "Huevos",
-   "personas": 2,
-   "minutos": 40,
-   "ingredientes": [
-    "4 huevos",
-    "3 patatas",
-    "1 cebolla",
-    "Aceite de oliva",
-    "Sal"
-   ],
-   "pasos": [
-    "Corta las patatas y la cebolla finas y póchalas en aceite a fuego suave unos 20 minutos.",
-    "Escúrrelas bien y mézclalas con los huevos batidos y la sal. Deja reposar 5 minutos.",
-    "Cuaja la tortilla en una sartén con unas gotas de aceite, 3 o 4 minutos por cada lado."
-   ],
-   "consejo": "Con cebolla. Siempre con cebolla.",
-   "ejemplo": true
-  },
-  {
-   "id": "tortilla-calabacin",
-   "nombre": "Tortilla de calabacín",
-   "tipo": "Huevos",
-   "personas": 2,
-   "minutos": 25,
-   "ingredientes": [
-    "4 huevos",
-    "1 calabacín",
-    "1 cebolla",
-    "Aceite de oliva",
-    "Sal"
-   ],
-   "pasos": [
-    "Corta el calabacín y la cebolla en láminas y póchalos unos 12 minutos.",
-    "Escurre bien el agua que suelten.",
-    "Mezcla con los huevos batidos y la sal, y cuaja por los dos lados."
-   ],
-   "consejo": "Escurre bien el calabacín, o te saldrá una sopa con forma de tortilla.",
-   "ejemplo": true
-  },
-  {
-   "id": "crema-calabaza",
-   "nombre": "Crema de calabaza",
-   "tipo": "Verduras",
-   "personas": 2,
-   "minutos": 35,
-   "ingredientes": [
-    "500 g de calabaza",
-    "1 patata",
-    "1 puerro",
-    "500 ml de caldo de verduras",
-    "Aceite de oliva",
-    "Sal"
-   ],
-   "pasos": [
-    "Sofríe el puerro en rodajas unos 5 minutos.",
-    "Añade la calabaza y la patata en dados, y el caldo.",
-    "Cuece 20 minutos, hasta que estén blandas.",
-    "Tritura hasta que quede fina y prueba de sal."
-   ],
-   "consejo": "Unas pipas tostadas por encima y parece de restaurante.",
-   "ejemplo": true
-  },
-  {
-   "id": "crema-calabacin",
-   "nombre": "Crema de calabacín",
-   "tipo": "Verduras",
-   "personas": 2,
-   "minutos": 30,
-   "ingredientes": [
-    "2 calabacines",
-    "1 patata",
-    "1 cebolla",
-    "400 ml de caldo de verduras",
-    "2 quesitos",
-    "Aceite de oliva",
-    "Sal"
-   ],
-   "pasos": [
-    "Sofríe la cebolla picada unos 5 minutos.",
-    "Añade el calabacín y la patata troceados, y el caldo.",
-    "Cuece 18 minutos.",
-    "Tritura con los quesitos y prueba de sal."
-   ],
-   "consejo": "No le quites la piel al calabacín. Le da ese verde tan bonito.",
-   "ejemplo": true
-  },
-  {
-   "id": "ensalada-atun",
-   "nombre": "Ensalada con atún y huevo",
-   "tipo": "Verduras",
+   "id": "poke-bowl",
+   "nombre": "Poké Bowl",
+   "desc": "Puedes ponerle lo que quieras qué ricooo!",
+   "tipo": "Pescado",
+   "de": "paloma",
    "personas": 2,
    "minutos": 15,
+   "momento": [
+    "comida",
+    "cena"
+   ],
    "ingredientes": [
-    "1 lechuga",
-    "2 tomates",
-    "2 huevos",
-    "1 lata de atún",
-    "1 puñado de aceitunas",
-    "Aceite de oliva",
-    "Vinagre",
-    "Sal"
+    "120g de arroz",
+    "Filete de salmón",
+    "6 tomates cherry",
+    "Edamames",
+    "Pepino",
+    "Aguacate",
+    "Soja"
+   ],
+   "antes": [
+    "Descongelar el salmón"
    ],
    "pasos": [
-    "Cuece los huevos 10 minutos y pélalos.",
-    "Trocea la lechuga y los tomates.",
-    "Añade el atún, los huevos en cuartos y las aceitunas.",
-    "Aliña justo antes de comer."
+    "Cocina el arroz... (yo pongo vasitos ya al microondas y listo!)",
+    "Mientras se hace pasamos el salmón por la sartén o 180º , 12 minutos al horno!",
+    "Cortamos el resto de ingredientes y mezclamos en el bowl!",
+    "Ponle salsa de soja o cualquiera que te guste.... y a comer!"
    ],
-   "consejo": "Cuece un par de huevos de más. Duran unos días en la nevera, con su cáscara.",
-   "ejemplo": true
+   "consejo": "Puedes ponerle cualquier ingrediente! Mango, cebolla morada, frutos secos... lo que se te ocurra!",
+   "foto": "fotos/poke-bowl.jpg"
   },
   {
-   "id": "ensalada-templada",
-   "nombre": "Ensalada templada de champiñones",
-   "tipo": "Verduras",
+   "id": "bowl-de-los-domingos",
+   "nombre": "Bowl de los domingos",
+   "desc": "Lo tiene todo y es super sencillo!",
+   "tipo": "Carne",
+   "de": "paloma",
    "personas": 2,
    "minutos": 20,
+   "momento": [
+    "comida",
+    "cena"
+   ],
    "ingredientes": [
-    "250 g de champiñones",
-    "1 bolsa de espinacas frescas",
-    "1 diente de ajo",
-    "80 g de queso fresco",
-    "1 puñado de nueces",
-    "Aceite de oliva",
-    "Vinagre",
-    "Sal"
+    "400 g de ternera picada",
+    "Tomates Cherry",
+    "Batata (mejor) o Patata",
+    "Aguacate",
+    "Queso Cottage"
+   ],
+   "antes": [
+    "Marina la carne! Ponle todas las especias que se te ocurran, muévela bien y dejala en la nevera la noche anterior. Sabe riquísima! Yo le pongo: Sal, pimienta, ajo, perejil, cebolla en polvo, ajo en polvo, comino y pimentón dulce!"
    ],
    "pasos": [
-    "Saltea los champiñones laminados con el ajo hasta que se doren.",
-    "Pon las espinacas en una fuente y echa los champiñones calientes por encima.",
-    "Añade el queso y las nueces, y aliña."
+    "Pela la batata, córtala a cuadraditos y hazla al horno o a la airfryer. 20 minutos a 180 grados en la airfryer.",
+    "Haz la carne a fuego fuerte en la sartén mientras se hace la batata.",
+    "Corta los cherries y lamina el aguacate. Pon Cottage por encima... y Listo!!!"
    ],
-   "consejo": "No laves los champiñones bajo el grifo. Con un papel húmedo basta.",
-   "ejemplo": true
+   "consejo": "Yo le pongo el topping de mercadona por encima... o semillas de sésamo... RIQUÍSIMO!",
+   "foto": "fotos/bowl-de-los-domingos.jpg"
+  },
+  {
+   "id": "ensalada-completa-de-pollo",
+   "nombre": "Ensalada completa de pollo",
+   "desc": "Fresquita, crujiente y con un toque dulce.",
+   "tipo": "Pollo",
+   "de": "paloma",
+   "personas": 2,
+   "minutos": 15,
+   "momento": [
+    "comida",
+    "cena"
+   ],
+   "foto": "fotos/ensalada-completa-de-pollo.jpg",
+   "ingredientes": [
+    "200 g de pechuga de pollo",
+    "Mezcla de lechugas o espinacas",
+    "Tomates cherry",
+    "1 manojo de espárragos verdes",
+    "Queso feta",
+    "Pipas de calabaza",
+    "Pasas",
+    "Almendras laminadas",
+    "Aceite de oliva"
+   ],
+   "antes": [],
+   "pasos": [
+    "Haz el pollo a la plancha o cocido y desmígalo con dos tenedores.",
+    "Saltea los espárragos troceados 3 o 4 minutos en la sartén.",
+    "Lava bien la lechuga y los cherries. Corta los cherries por la mitad.",
+    "Monta el bol: lechuga abajo, luego el pollo y los espárragos, y por encima el feta, las pipas, las pasas y las almendras. Un chorrito de aceite y listo!"
+   ],
+   "consejo": "Aprovecha el pollo que te sobre de otro día y la tienes en 5 minutos!"
+  },
+  {
+   "id": "pollo-con-arroz-y-verduras-salteadas",
+   "nombre": "Pollo con arroz y verduras salteadas",
+   "desc": "Un clásico que nunca falla!",
+   "tipo": "Pollo",
+   "de": "paloma",
+   "personas": 2,
+   "minutos": 25,
+   "momento": [
+    "comida"
+   ],
+   "foto": "fotos/pollo-con-arroz-y-verduras-salteadas.jpg",
+   "ingredientes": [
+    "120 g de arroz basmati",
+    "300 g de pechuga de pollo",
+    "1 pimiento rojo",
+    "1 cebolla",
+    "1 calabacín",
+    "Salsa de soja",
+    "Semillas de sésamo",
+    "Aceite de oliva"
+   ],
+   "antes": [],
+   "pasos": [
+    "Cocina el arroz (o vasitos al microondas y listo!).",
+    "Corta la cebolla, el pimiento y el calabacín en tiras y saltéalos a fuego medio hasta que estén blanditos.",
+    "Trocea el pollo en dados y dóralo bien en otra sartén con sal y pimienta.",
+    "Añade un chorrito de soja a las verduras y sirve todo junto con sésamo por encima!"
+   ],
+   "consejo": "Si dejas la cebolla un poco más, se carameliza y queda dulcecita. Riquísima!"
+  },
+  {
+   "id": "gambas-con-espaguetis-de-calabacin",
+   "nombre": "Gambas con espaguetis de calabacín",
+   "desc": "Ligera, rápida y con mucho sabor.",
+   "tipo": "Pescado",
+   "de": "paloma",
+   "personas": 2,
+   "minutos": 15,
+   "momento": [
+    "cena"
+   ],
+   "foto": "fotos/gambas-con-espaguetis-de-calabacin.jpg",
+   "ingredientes": [
+    "250 g de gambas peladas",
+    "2 calabacines",
+    "1 pimiento rojo",
+    "1 diente de ajo",
+    "Salsa de soja",
+    "Semillas de sésamo",
+    "Aceite de oliva"
+   ],
+   "antes": [
+    "Si las gambas son congeladas, pásalas a la nevera la noche antes."
+   ],
+   "pasos": [
+    "Haz espaguetis con el calabacín (con un espiralizador o con un pelador). También los venden ya hechos!",
+    "Corta el pimiento en tiras finas.",
+    "Saltea el ajo picado y las gambas hasta que estén bien rosas, y apártalas.",
+    "En la misma sartén saltea el calabacín y el pimiento 3 o 4 minutos. Vuelve a meter las gambas, echa la soja y sésamo por encima!"
+   ],
+   "consejo": "No hagas mucho el calabacín, que suelta agua. Mejor al dente!"
+  },
+  {
+   "id": "risotto-de-calabaza-pollo-y-champinones",
+   "nombre": "Risotto de calabaza, pollo y champiñones",
+   "desc": "Cremoso y de los que abrazan.",
+   "tipo": "Pasta y arroz",
+   "de": "paloma",
+   "personas": 2,
+   "minutos": 35,
+   "momento": [
+    "comida"
+   ],
+   "foto": "fotos/risotto-de-calabaza-pollo-y-champinones.jpg",
+   "ingredientes": [
+    "160 g de arroz para risotto",
+    "300 g de calabaza",
+    "200 g de pechuga de pollo",
+    "150 g de champiñones",
+    "1 cebolla",
+    "700 ml de caldo de pollo",
+    "Queso parmesano",
+    "Aceite de oliva"
+   ],
+   "antes": [],
+   "pasos": [
+    "Pica la cebolla y pela y trocea la calabaza en daditos.",
+    "Dora el pollo troceado en una olla y apártalo.",
+    "En la misma olla pocha la cebolla, añade la calabaza y los champiñones laminados, y luego el arroz. Remueve un minuto.",
+    "Ve echando el caldo caliente poco a poco, sin dejar de remover, unos 18 minutos.",
+    "Al final mete el pollo y un poco de parmesano rallado. Remueve y a comer!"
+   ],
+   "consejo": "Por encima le pongo semillas y una pizca de guindilla. Queda espectacular!"
+  },
+  {
+   "id": "berenjena-rellena",
+   "nombre": "Berenjena rellena",
+   "desc": "Parece difícil, pero es facilísima!",
+   "tipo": "Carne",
+   "de": "paloma",
+   "personas": 2,
+   "minutos": 50,
+   "momento": [
+    "cena"
+   ],
+   "foto": "fotos/berenjena-rellena.jpg",
+   "ingredientes": [
+    "1 berenjena grande",
+    "250 g de carne picada",
+    "1 cebolla",
+    "1 pimiento rojo",
+    "4 cdas tomate triturado",
+    "Queso parmesano",
+    "Aceite de oliva"
+   ],
+   "antes": [],
+   "pasos": [
+    "Parte la berenjena a lo largo, hazle cortes por dentro y hornéala 25 minutos a 200 grados (o en la airfryer).",
+    "Vacía la pulpa con una cuchara y pícala.",
+    "Sofríe la cebolla y el pimiento, añade la carne y hazla bien. Luego la pulpa y el tomate, 5 minutos más.",
+    "Rellena la berenjena, pon queso por encima y gratina 5 minutos. Listo!"
+   ],
+   "consejo": "Haz las dos mitades y guarda una para el día siguiente!"
+  },
+  {
+   "id": "salmon-con-batata-y-judias-verdes",
+   "nombre": "Salmón con batata y judías verdes",
+   "desc": "Un plato redondo y lleno de color.",
+   "tipo": "Pescado",
+   "de": "paloma",
+   "personas": 2,
+   "minutos": 25,
+   "momento": [
+    "comida",
+    "cena"
+   ],
+   "foto": "fotos/salmon-con-batata-y-judias-verdes.jpg",
+   "ingredientes": [
+    "2 lomos de salmón",
+    "1 batata",
+    "200 g de judías verdes",
+    "Salsa de soja",
+    "Miel",
+    "Semillas de sésamo",
+    "Aceite de oliva"
+   ],
+   "antes": [
+    "Descongela el salmón en la nevera la noche antes."
+   ],
+   "pasos": [
+    "Pela la batata, córtala en dados y a la airfryer 20 minutos a 180 grados.",
+    "Cuece o saltea las judías verdes unos 8 minutos.",
+    "Haz el salmón en la sartén, primero por la piel. Al final pinta con soja y un poquito de miel.",
+    "Sirve todo junto con sésamo por encima!"
+   ],
+   "consejo": "El glaseado de soja y miel es lo que lo hace especial. No te lo saltes!"
+  },
+  {
+   "id": "garbanzos-con-calabaza-pollo-y-huevo",
+   "nombre": "Garbanzos con calabaza, pollo y huevo",
+   "desc": "Cuchara calentita en 20 minutos.",
+   "tipo": "Legumbres",
+   "de": "paloma",
+   "personas": 2,
+   "minutos": 25,
+   "momento": [
+    "comida"
+   ],
+   "foto": "fotos/garbanzos-con-calabaza-pollo-y-huevo.jpg",
+   "ingredientes": [
+    "1 bote de garbanzos cocidos",
+    "300 g de calabaza",
+    "1 cebolla",
+    "500 ml de caldo de pollo",
+    "200 g de pechuga de pollo",
+    "2 huevos",
+    "Pimentón dulce",
+    "Aceite de oliva"
+   ],
+   "antes": [],
+   "pasos": [
+    "Pocha la cebolla, añade la calabaza troceada y el caldo, y cuece 15 minutos. Tritura y ya tienes la crema.",
+    "Cuece los huevos 10 minutos y pícalos.",
+    "Haz el pollo a la plancha y desmígalo.",
+    "Mete los garbanzos escurridos en la crema 5 minutos. Sirve con el pollo y el huevo por encima!"
+   ],
+   "consejo": "Con una pizca de guindilla y semillas por encima queda de restaurante!"
+  },
+  {
+   "id": "hamburguesa-de-pollo-con-pisto-y-arroz",
+   "nombre": "Hamburguesa de pollo con pisto y arroz",
+   "desc": "Hamburguesa, pero en versión casera y completa.",
+   "tipo": "Pollo",
+   "de": "paloma",
+   "personas": 2,
+   "minutos": 30,
+   "momento": [
+    "comida",
+    "cena"
+   ],
+   "foto": "fotos/hamburguesa-de-pollo-con-pisto-y-arroz.jpg",
+   "ingredientes": [
+    "2 hamburguesas de pollo",
+    "120 g de arroz basmati",
+    "1 calabacín",
+    "1 pimiento rojo",
+    "1 cebolla",
+    "200 g de tomate triturado",
+    "Queso cottage",
+    "Aceite de oliva"
+   ],
+   "antes": [],
+   "pasos": [
+    "Cocina el arroz.",
+    "Para el pisto: pocha la cebolla, el pimiento y el calabacín picados, añade el tomate y deja 15 minutos a fuego suave.",
+    "Haz las hamburguesas en la sartén hasta que estén bien doradas por los dos lados.",
+    "Monta el plato con una cucharada de cottage por encima!"
+   ],
+   "consejo": "Haz pisto de más y guárdalo en la nevera, te sirve para mil cosas!"
+  },
+  {
+   "id": "wok-de-noodles-con-pollo-y-brocoli",
+   "nombre": "Wok de noodles con pollo y brócoli",
+   "desc": "Como el del japo, pero en casa!",
+   "tipo": "Pasta y arroz",
+   "de": "paloma",
+   "personas": 2,
+   "minutos": 20,
+   "momento": [
+    "comida"
+   ],
+   "foto": "fotos/wok-de-noodles-con-pollo-y-brocoli.jpg",
+   "ingredientes": [
+    "150 g de noodles",
+    "300 g de pechuga de pollo",
+    "1 brócoli",
+    "1 zanahoria",
+    "1/4 de col",
+    "Salsa de soja",
+    "Semillas de sésamo",
+    "Aceite de oliva"
+   ],
+   "antes": [],
+   "pasos": [
+    "Cuece los noodles el tiempo que diga el paquete.",
+    "Corta el brócoli en arbolitos, la zanahoria en tiras y la col muy finita.",
+    "Dora el pollo troceado en un wok o sartén grande y apártalo.",
+    "Saltea las verduras a fuego fuerte 5 minutos, vuelve a meter el pollo y los noodles, echa la soja y mezcla bien!"
+   ],
+   "consejo": "Decóralo con semillas de sésamo!!"
+  },
+  {
+   "id": "albondigas-en-salsa-con-arroz",
+   "nombre": "Albóndigas en salsa con arroz",
+   "desc": "De las de toda la vida.",
+   "tipo": "Carne",
+   "de": "paloma",
+   "personas": 2,
+   "minutos": 40,
+   "momento": [
+    "comida"
+   ],
+   "foto": "fotos/albondigas-en-salsa-con-arroz.jpg",
+   "ingredientes": [
+    "400 g de carne picada",
+    "1 huevo",
+    "2 cdas pan rallado",
+    "120 g de arroz basmati",
+    "1 pimiento rojo",
+    "1 calabacín",
+    "1 cebolla",
+    "400 g de tomate triturado",
+    "Aceite de oliva"
+   ],
+   "antes": [],
+   "pasos": [
+    "Mezcla la carne con el huevo, el pan rallado y sal. Haz bolitas y dóralas.",
+    "En la misma sartén pocha la cebolla, el pimiento y el calabacín picados.",
+    "Añade el tomate y las albóndigas, y cuece tapado 15 minutos.",
+    "Mientras, cocina el arroz y sirve todo junto!"
+   ],
+   "consejo": "Ten pan cerca, que con esta salsa se moja sí o sí!"
+  },
+  {
+   "id": "salmon-con-patatas-baby-y-brocoli",
+   "nombre": "Salmón con patatas baby y brócoli",
+   "desc": "Del horno a la mesa sin complicarse.",
+   "tipo": "Pescado",
+   "de": "paloma",
+   "personas": 2,
+   "minutos": 30,
+   "momento": [
+    "cena"
+   ],
+   "foto": "fotos/salmon-con-patatas-baby-y-brocoli.jpg",
+   "ingredientes": [
+    "2 lomos de salmón",
+    "300 g de patatas baby",
+    "1 brócoli",
+    "Salsa de soja",
+    "Semillas de sésamo",
+    "Aceite de oliva"
+   ],
+   "antes": [
+    "Descongela el salmón en la nevera la noche antes."
+   ],
+   "pasos": [
+    "Lava las patatas y hazlas en la airfryer 20 minutos a 180 grados, con aceite y sal.",
+    "Cuece o saltea el brócoli unos 6 minutos.",
+    "Haz el salmón en la sartén y píntalo con un poco de soja al final.",
+    "Sirve todo con sésamo por encima!"
+   ],
+   "consejo": "Las patatas baby no hace falta pelarlas. Menos trabajo!"
+  },
+  {
+   "id": "pollo-especiado-con-arroz-y-trigueros",
+   "nombre": "Pollo especiado con arroz y trigueros",
+   "desc": "Sencillo y con mucho sabor.",
+   "tipo": "Pollo",
+   "de": "paloma",
+   "personas": 2,
+   "minutos": 25,
+   "momento": [
+    "comida",
+    "cena"
+   ],
+   "foto": "fotos/pollo-especiado-con-arroz-y-trigueros.jpg",
+   "ingredientes": [
+    "300 g de pechuga de pollo",
+    "120 g de arroz",
+    "1 manojo de espárragos trigueros",
+    "1 brócoli",
+    "Pimentón dulce",
+    "Ajo en polvo",
+    "Aceite de oliva"
+   ],
+   "antes": [
+    "Si quieres más sabor, deja el pollo adobado en la nevera desde la noche antes."
+   ],
+   "pasos": [
+    "Cocina el arroz.",
+    "Corta el pollo en tiras y adóbalo con pimentón, ajo en polvo, sal y un chorrito de aceite.",
+    "Haz los trigueros y el brócoli a la plancha.",
+    "Dora el pollo a fuego fuerte y monta el plato!"
+   ],
+   "consejo": "Yo le pongo el topping de mercadona por encima del arroz... RIQUÍSIMO!"
+  },
+  {
+   "id": "pollo-con-hummus-y-verduras-asadas",
+   "nombre": "Pollo con hummus y verduras asadas",
+   "desc": "Base de hummus, verduras y pollo especiado. Un vicio!",
+   "tipo": "Pollo",
+   "de": "paloma",
+   "personas": 2,
+   "minutos": 30,
+   "momento": [
+    "comida",
+    "cena"
+   ],
+   "foto": "fotos/pollo-con-hummus-y-verduras-asadas.jpg",
+   "ingredientes": [
+    "300 g de pechuga de pollo",
+    "Hummus",
+    "1 calabacín",
+    "1 berenjena",
+    "1 zanahoria",
+    "Especias al gusto",
+    "Aceite de oliva"
+   ],
+   "antes": [],
+   "pasos": [
+    "Trocea el calabacín, la berenjena y la zanahoria, y ásalos en la airfryer 15 minutos a 180 grados.",
+    "Trocea el pollo, ponle especias y dóralo en la sartén.",
+    "Extiende una buena capa de hummus en el fondo del plato.",
+    "Pon encima las verduras y el pollo, y un chorrito de aceite!"
+   ],
+   "consejo": "Con un poco de guindilla y semillas por encima, queda de 10!"
+  },
+  {
+   "id": "ensalada-templada-de-pollo-batata-y-feta",
+   "nombre": "Ensalada templada de pollo, batata y feta",
+   "desc": "La ensalada que sí llena!",
+   "tipo": "Pollo",
+   "de": "paloma",
+   "personas": 2,
+   "minutos": 30,
+   "momento": [
+    "comida",
+    "cena"
+   ],
+   "foto": "fotos/ensalada-templada-de-pollo-batata-y-feta.jpg",
+   "ingredientes": [
+    "300 g de pechuga de pollo",
+    "1 batata",
+    "Canónigos",
+    "1 remolacha cocida",
+    "1/2 cebolla morada",
+    "Queso feta",
+    "Pimentón dulce",
+    "Aceite de oliva"
+   ],
+   "antes": [],
+   "pasos": [
+    "Pela la batata, córtala en dados y a la airfryer 20 minutos a 180 grados.",
+    "Trocea el pollo, ponle pimentón y sal, y dóralo bien.",
+    "Corta la remolacha en dados y la cebolla morada en tiras finas.",
+    "Monta: canónigos abajo, luego la batata, el pollo y la remolacha, y por encima la cebolla y el feta desmigado!"
+   ],
+   "consejo": "Si la cebolla morada te pica, déjala 10 minutos en agua con un chorrito de vinagre."
   }
  ]
 }
