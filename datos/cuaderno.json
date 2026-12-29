@@ -31,7 +31,16 @@
    "texto": "¡Prueba de hoy!"
   }
  ],
- "planes": [],
+ "planes": [
+  {
+   "id": "pmy8nq9ya",
+   "temporada": "otono",
+   "fotos": [
+    "planes/otono-my8nq9ya.jpg"
+   ],
+   "nota": "4 DÍAS POST RETO DE OTOÑO"
+  }
+ ],
  "recetas": [
   {
    "id": "tallarines-de-arroz-con-pollo-y-verduras",
