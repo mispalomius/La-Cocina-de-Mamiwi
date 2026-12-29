@@ -1,14 +1,11 @@
 {
- "ejemplo": true,
+ "ejemplo": false,
  "mensajes": [
   {
    "texto": "Mamiwi, esta cocina es para ti. Para que cada semana comas rico y te acuerdes de mí en cada plato."
   },
   {
    "texto": "Mami, hoy cocina algo que te apetezca de verdad. Te lo mereces."
-  },
-  {
-   "texto": "Truco, Mami: pon las legumbres en remojo antes de acostarte y mañana lo tienes medio hecho."
   },
   {
    "texto": "Mamiwi, ¿has bebido agua hoy? Venga, un vasito. ¡Que te veo!"
@@ -24,6 +21,14 @@
   },
   {
    "texto": "Un chorrito de limón al final le alegra la vida a casi cualquier plato. Y tú a mí, Mamiwi."
+  },
+  {
+   "fecha": "2027-01-01",
+   "texto": "¡Feliz año, Mamiwi!"
+  },
+  {
+   "fecha": "2026-12-29",
+   "texto": "¡Prueba de hoy!"
   }
  ],
  "planes": [],
