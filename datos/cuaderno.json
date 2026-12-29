@@ -1,0 +1,427 @@
+{
+ "ejemplo": true,
+ "mensajes": [
+  {
+   "texto": "Mamá, esta cocina es para ti. Para que cada semana comas rico y te acuerdes de mí en cada plato."
+  },
+  {
+   "texto": "Hoy cocina algo que te apetezca de verdad. Te lo mereces."
+  },
+  {
+   "texto": "Truco: pon las legumbres en remojo antes de acostarte y mañana lo tienes medio hecho."
+  },
+  {
+   "texto": "¿Has bebido agua hoy? Venga, un vasito. ¡Que te veo!"
+  },
+  {
+   "texto": "Si te sobra crema, congélala en un bote. Tu yo del jueves te lo va a agradecer."
+  },
+  {
+   "texto": "Todo lo que sé de cocinar con cariño lo aprendí mirándote. Te quiero."
+  },
+  {
+   "texto": "Pon música mientras cocinas. Todo sale mejor bailando."
+  },
+  {
+   "texto": "Un chorrito de limón al final le alegra la vida a casi cualquier plato. Y tú a mí."
+  }
+ ],
+ "menus": [
+  {
+   "id": "ejemplo",
+   "semana": null,
+   "nombre": "Una semana de ejemplo",
+   "dias": [
+    [
+     [
+      "lentejas-verduras"
+     ],
+     [
+      "tortilla-patatas"
+     ]
+    ],
+    [
+     [
+      "merluza-horno"
+     ],
+     [
+      "crema-calabaza"
+     ]
+    ],
+    [
+     [
+      "arroz-verduras"
+     ],
+     [
+      "ensalada-atun"
+     ]
+    ],
+    [
+     [
+      "pollo-limon"
+     ],
+     [
+      "crema-calabacin"
+     ]
+    ],
+    [
+     [
+      "garbanzos-espinacas"
+     ],
+     [
+      "tortilla-calabacin"
+     ]
+    ],
+    [
+     [
+      "pasta-tomate"
+     ],
+     [
+      "ensalada-templada"
+     ]
+    ],
+    [
+     [],
+     []
+    ]
+   ]
+  }
+ ],
+ "recetas": [
+  {
+   "id": "lentejas-verduras",
+   "nombre": "Lentejas con verduras",
+   "tipo": "Legumbres",
+   "personas": 2,
+   "minutos": 50,
+   "ingredientes": [
+    "160 g de lentejas pardinas",
+    "1 cebolla",
+    "2 zanahorias",
+    "1 pimiento verde",
+    "2 dientes de ajo",
+    "1 hoja de laurel",
+    "1 cucharadita de pimentón dulce",
+    "Aceite de oliva",
+    "Sal"
+   ],
+   "pasos": [
+    "Pica la cebolla, el ajo, el pimiento y las zanahorias.",
+    "Sofríe todo en una olla con un poco de aceite unos 10 minutos, a fuego suave.",
+    "Aparta un momento del fuego, añade el pimentón y remueve.",
+    "Echa las lentejas y el laurel, y cubre con agua fría dos dedos por encima.",
+    "Cuece a fuego suave unos 35 minutos, hasta que estén tiernas. Pon la sal al final."
+   ],
+   "consejo": "Haz el doble y congela la mitad. De un día para otro están todavía mejor.",
+   "ejemplo": true
+  },
+  {
+   "id": "garbanzos-espinacas",
+   "nombre": "Garbanzos con espinacas",
+   "tipo": "Legumbres",
+   "personas": 2,
+   "minutos": 25,
+   "ingredientes": [
+    "1 bote de garbanzos cocidos",
+    "300 g de espinacas",
+    "2 dientes de ajo",
+    "200 g de tomate triturado",
+    "1 cucharadita de pimentón dulce",
+    "1 cucharadita de comino",
+    "Aceite de oliva",
+    "Sal"
+   ],
+   "pasos": [
+    "Dora los ajos laminados en una cazuela con aceite.",
+    "Añade el pimentón y el comino, remueve y echa enseguida el tomate. Deja que se haga 10 minutos.",
+    "Incorpora las espinacas y espera a que bajen.",
+    "Añade los garbanzos escurridos y medio vaso de agua. Cuece 8 minutos más y prueba de sal."
+   ],
+   "consejo": "Si aplastas unos pocos garbanzos con el tenedor, la salsa espesa sola.",
+   "ejemplo": true
+  },
+  {
+   "id": "merluza-horno",
+   "nombre": "Merluza al horno",
+   "tipo": "Pescado",
+   "personas": 2,
+   "minutos": 40,
+   "ingredientes": [
+    "2 lomos de merluza",
+    "2 patatas",
+    "1 cebolla",
+    "1 limón",
+    "Perejil",
+    "Aceite de oliva",
+    "Sal"
+   ],
+   "pasos": [
+    "Calienta el horno a 200 grados.",
+    "Corta las patatas y la cebolla en rodajas finas. Ponlas en la bandeja con aceite y sal, y hornea 25 minutos.",
+    "Coloca la merluza encima, con unas rodajas de limón y un hilo de aceite.",
+    "Hornea de 8 a 10 minutos más, hasta que el pescado se separe en lascas. Termina con perejil."
+   ],
+   "consejo": "Corta las patatas muy finitas. Es el secreto para que todo acabe a la vez.",
+   "ejemplo": true
+  },
+  {
+   "id": "salmon-plancha",
+   "nombre": "Salmón a la plancha con brócoli",
+   "tipo": "Pescado",
+   "personas": 2,
+   "minutos": 20,
+   "ingredientes": [
+    "2 lomos de salmón",
+    "1 brócoli",
+    "1 diente de ajo",
+    "1 limón",
+    "Aceite de oliva",
+    "Sal"
+   ],
+   "pasos": [
+    "Cuece el brócoli en ramitos 5 minutos y escúrrelo.",
+    "Pon el salmón en la plancha caliente, primero por el lado de la piel, unos 4 minutos. Dale la vuelta y déjalo 2 o 3 más.",
+    "Saltea el brócoli con el ajo picado.",
+    "Sirve con unas gotas de limón."
+   ],
+   "consejo": "No muevas el salmón mientras se dora. Se despega solo cuando está listo.",
+   "ejemplo": true
+  },
+  {
+   "id": "pollo-limon",
+   "nombre": "Pollo al limón",
+   "tipo": "Carne",
+   "personas": 2,
+   "minutos": 55,
+   "ingredientes": [
+    "4 muslos de pollo",
+    "2 limones",
+    "3 dientes de ajo",
+    "2 patatas",
+    "1 rama de romero",
+    "Aceite de oliva",
+    "Sal",
+    "Pimienta"
+   ],
+   "pasos": [
+    "Calienta el horno a 200 grados.",
+    "Pon en una bandeja las patatas en gajos y el pollo con sal, pimienta, aceite, los ajos y el romero.",
+    "Riega con el zumo de un limón y añade el otro en rodajas.",
+    "Hornea unos 45 minutos y dale la vuelta a mitad. El pollo está hecho cuando al pincharlo el jugo sale transparente."
+   ],
+   "consejo": "Con lo que sobre, al día siguiente tienes una ensalada estupenda.",
+   "ejemplo": true
+  },
+  {
+   "id": "pavo-verduras",
+   "nombre": "Pavo salteado con verduras",
+   "tipo": "Carne",
+   "personas": 2,
+   "minutos": 25,
+   "ingredientes": [
+    "300 g de pechuga de pavo",
+    "1 pimiento rojo",
+    "1 calabacín",
+    "1 cebolla",
+    "2 cucharadas de salsa de soja",
+    "Aceite de oliva"
+   ],
+   "pasos": [
+    "Corta el pavo y las verduras en tiras.",
+    "Saltea las verduras a fuego fuerte 6 minutos y resérvalas.",
+    "En la misma sartén, dora el pavo hasta que no quede rosado por dentro.",
+    "Junta todo, añade la soja y saltea un minuto más."
+   ],
+   "consejo": "La soja ya lleva sal, así que prueba antes de añadir más.",
+   "ejemplo": true
+  },
+  {
+   "id": "arroz-verduras",
+   "nombre": "Arroz con verduras",
+   "tipo": "Pasta y arroz",
+   "personas": 2,
+   "minutos": 40,
+   "ingredientes": [
+    "160 g de arroz redondo",
+    "1 pimiento rojo",
+    "100 g de judías verdes",
+    "1 alcachofa",
+    "100 g de tomate triturado",
+    "450 ml de caldo de verduras",
+    "1 pizca de azafrán",
+    "Aceite de oliva",
+    "Sal"
+   ],
+   "pasos": [
+    "Sofríe las verduras troceadas con aceite unos 10 minutos.",
+    "Añade el tomate y deja que pierda el agua.",
+    "Echa el arroz y el azafrán, y remueve un minuto.",
+    "Vierte el caldo caliente y cuece 18 minutos sin remover. Deja reposar 5 minutos tapado con un paño."
+   ],
+   "consejo": "Una vez echado el caldo, ¡ni tocarlo! Las manos quietas.",
+   "ejemplo": true
+  },
+  {
+   "id": "pasta-tomate",
+   "nombre": "Pasta con tomate y albahaca",
+   "tipo": "Pasta y arroz",
+   "personas": 2,
+   "minutos": 25,
+   "ingredientes": [
+    "180 g de espaguetis",
+    "4 tomates",
+    "2 dientes de ajo",
+    "1 puñado de albahaca",
+    "30 g de queso parmesano",
+    "Aceite de oliva",
+    "Sal"
+   ],
+   "pasos": [
+    "Dora los ajos con aceite, añade los tomates troceados y sal, y deja que se haga la salsa unos 15 minutos.",
+    "Cuece la pasta el tiempo que diga el paquete.",
+    "Mezcla la pasta con la salsa y un poco del agua de cocerla.",
+    "Termina con la albahaca y el queso rallado."
+   ],
+   "consejo": "Guarda siempre medio vaso del agua de la pasta. Hace magia con la salsa.",
+   "ejemplo": true
+  },
+  {
+   "id": "tortilla-patatas",
+   "nombre": "Tortilla de patatas",
+   "tipo": "Huevos",
+   "personas": 2,
+   "minutos": 40,
+   "ingredientes": [
+    "4 huevos",
+    "3 patatas",
+    "1 cebolla",
+    "Aceite de oliva",
+    "Sal"
+   ],
+   "pasos": [
+    "Corta las patatas y la cebolla finas y póchalas en aceite a fuego suave unos 20 minutos.",
+    "Escúrrelas bien y mézclalas con los huevos batidos y la sal. Deja reposar 5 minutos.",
+    "Cuaja la tortilla en una sartén con unas gotas de aceite, 3 o 4 minutos por cada lado."
+   ],
+   "consejo": "Con cebolla. Siempre con cebolla.",
+   "ejemplo": true
+  },
+  {
+   "id": "tortilla-calabacin",
+   "nombre": "Tortilla de calabacín",
+   "tipo": "Huevos",
+   "personas": 2,
+   "minutos": 25,
+   "ingredientes": [
+    "4 huevos",
+    "1 calabacín",
+    "1 cebolla",
+    "Aceite de oliva",
+    "Sal"
+   ],
+   "pasos": [
+    "Corta el calabacín y la cebolla en láminas y póchalos unos 12 minutos.",
+    "Escurre bien el agua que suelten.",
+    "Mezcla con los huevos batidos y la sal, y cuaja por los dos lados."
+   ],
+   "consejo": "Escurre bien el calabacín, o te saldrá una sopa con forma de tortilla.",
+   "ejemplo": true
+  },
+  {
+   "id": "crema-calabaza",
+   "nombre": "Crema de calabaza",
+   "tipo": "Verduras",
+   "personas": 2,
+   "minutos": 35,
+   "ingredientes": [
+    "500 g de calabaza",
+    "1 patata",
+    "1 puerro",
+    "500 ml de caldo de verduras",
+    "Aceite de oliva",
+    "Sal"
+   ],
+   "pasos": [
+    "Sofríe el puerro en rodajas unos 5 minutos.",
+    "Añade la calabaza y la patata en dados, y el caldo.",
+    "Cuece 20 minutos, hasta que estén blandas.",
+    "Tritura hasta que quede fina y prueba de sal."
+   ],
+   "consejo": "Unas pipas tostadas por encima y parece de restaurante.",
+   "ejemplo": true
+  },
+  {
+   "id": "crema-calabacin",
+   "nombre": "Crema de calabacín",
+   "tipo": "Verduras",
+   "personas": 2,
+   "minutos": 30,
+   "ingredientes": [
+    "2 calabacines",
+    "1 patata",
+    "1 cebolla",
+    "400 ml de caldo de verduras",
+    "2 quesitos",
+    "Aceite de oliva",
+    "Sal"
+   ],
+   "pasos": [
+    "Sofríe la cebolla picada unos 5 minutos.",
+    "Añade el calabacín y la patata troceados, y el caldo.",
+    "Cuece 18 minutos.",
+    "Tritura con los quesitos y prueba de sal."
+   ],
+   "consejo": "No le quites la piel al calabacín. Le da ese verde tan bonito.",
+   "ejemplo": true
+  },
+  {
+   "id": "ensalada-atun",
+   "nombre": "Ensalada con atún y huevo",
+   "tipo": "Verduras",
+   "personas": 2,
+   "minutos": 15,
+   "ingredientes": [
+    "1 lechuga",
+    "2 tomates",
+    "2 huevos",
+    "1 lata de atún",
+    "1 puñado de aceitunas",
+    "Aceite de oliva",
+    "Vinagre",
+    "Sal"
+   ],
+   "pasos": [
+    "Cuece los huevos 10 minutos y pélalos.",
+    "Trocea la lechuga y los tomates.",
+    "Añade el atún, los huevos en cuartos y las aceitunas.",
+    "Aliña justo antes de comer."
+   ],
+   "consejo": "Cuece un par de huevos de más. Duran unos días en la nevera, con su cáscara.",
+   "ejemplo": true
+  },
+  {
+   "id": "ensalada-templada",
+   "nombre": "Ensalada templada de champiñones",
+   "tipo": "Verduras",
+   "personas": 2,
+   "minutos": 20,
+   "ingredientes": [
+    "250 g de champiñones",
+    "1 bolsa de espinacas frescas",
+    "1 diente de ajo",
+    "80 g de queso fresco",
+    "1 puñado de nueces",
+    "Aceite de oliva",
+    "Vinagre",
+    "Sal"
+   ],
+   "pasos": [
+    "Saltea los champiñones laminados con el ajo hasta que se doren.",
+    "Pon las espinacas en una fuente y echa los champiñones calientes por encima.",
+    "Añade el queso y las nueces, y aliña."
+   ],
+   "consejo": "No laves los champiñones bajo el grifo. Con un papel húmedo basta.",
+   "ejemplo": true
+  }
+ ]
+}

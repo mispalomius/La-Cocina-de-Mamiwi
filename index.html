@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La cocina de mamá</title>
+<meta name="claude:search" content="Web de cocina para organizar los menús de la semana. Se elige la comida y la cena de cada día, se carga la semana entera, se consultan y añaden recetas con foto, se marca la lista de la compra y se imprime el menú. Tonos melocotón, madera y lino, con dibujos de Paloma y su madre.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f9e4d8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<aside class="barra-lado">
+<a class="marca" href="#inicio"><img src="img/mama-cara.svg" alt="">La cocina de mamá</a>
+<nav aria-label="Principal" id="nav"></nav>
+</aside>
+<div class="pagina">
+<main id="vista"><p class="aviso">Abriendo la cocina…</p></main>
+<footer>
+<p id="ejemplo" hidden>Las recetas, los trucos y los mensajes son de ejemplo.</p>
+<p>Lo que apuntas se guarda en este aparato.
+<button class="enlace" data-a="copia">Guardar una copia</button>
+<button class="enlace" data-a="recuperar">Recuperar una copia</button>
+<a class="enlace" href="#paloma">El rincón de Paloma</a></p>
+<input type="file" id="archivo" accept=".json,application/json" hidden>
+</footer>
+</div>
+<dialog id="dlg" aria-labelledby="dlg-t"></dialog>
+<div id="toast" role="status"></div>
+<div id="papel" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body>
+</html>
