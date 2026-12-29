@@ -2,31 +2,31 @@
  "ejemplo": true,
  "mensajes": [
   {
-   "texto": "Mamá, esta cocina es para ti. Para que cada semana comas rico y te acuerdes de mí en cada plato."
+   "texto": "Mamiwi, esta cocina es para ti. Para que cada semana comas rico y te acuerdes de mí en cada plato."
   },
   {
-   "texto": "Hoy cocina algo que te apetezca de verdad. Te lo mereces."
+   "texto": "Mami, hoy cocina algo que te apetezca de verdad. Te lo mereces."
   },
   {
-   "texto": "Truco: pon las legumbres en remojo antes de acostarte y mañana lo tienes medio hecho."
+   "texto": "Truco, Mami: pon las legumbres en remojo antes de acostarte y mañana lo tienes medio hecho."
   },
   {
-   "texto": "¿Has bebido agua hoy? Venga, un vasito. ¡Que te veo!"
+   "texto": "Mamiwi, ¿has bebido agua hoy? Venga, un vasito. ¡Que te veo!"
   },
   {
-   "texto": "Si te sobra crema, congélala en un bote. Tu yo del jueves te lo va a agradecer."
+   "texto": "Si te sobra crema, congélala en un bote. La Mami del jueves te lo va a agradecer."
   },
   {
-   "texto": "Todo lo que sé de cocinar con cariño lo aprendí mirándote. Te quiero."
+   "texto": "Todo lo que sé de cocinar con cariño lo aprendí mirándote. Te quiero, Mamiwi."
   },
   {
-   "texto": "Pon música mientras cocinas. Todo sale mejor bailando."
+   "texto": "Mami, pon música mientras cocinas. Todo sale mejor bailando."
   },
   {
-   "texto": "Un chorrito de limón al final le alegra la vida a casi cualquier plato. Y tú a mí."
+   "texto": "Un chorrito de limón al final le alegra la vida a casi cualquier plato. Y tú a mí, Mamiwi."
   }
  ],
- "menus": [],
+ "planes": [],
  "recetas": [
   {
    "id": "tallarines-de-arroz-con-pollo-y-verduras",

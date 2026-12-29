@@ -41,7 +41,7 @@ a.enlace{display:inline-flex;align-items:center}
 .enlace{background:none;border:0;padding:10px 4px;min-height:44px;text-decoration:underline;font-weight:700;font-size:17px}
 
 .portada{background:#f6dfd0 url(img/pared.jpg) right top/cover}
-.portada>div{padding:26px clamp(16px,3vw,36px) 0;display:flex;gap:26px;align-items:flex-end;max-width:1240px}
+.portada>div:first-child{padding:26px clamp(16px,3vw,36px) 0;display:flex;gap:26px;align-items:flex-end;max-width:1240px}
 .portada::after{content:"";display:block;height:34px;background:url(img/madera.jpg) center top;box-shadow:0 5px 12px rgba(90,50,30,.3);position:relative}
 .heroe{width:min(300px,32%);display:block;flex:none}
 .bocadillo{flex:1 1 300px;max-width:520px;background:#fffdfa;border-radius:30px 30px 30px 8px;padding:24px 30px;margin-bottom:64px;box-shadow:0 4px 14px rgba(120,65,40,.16)}
@@ -127,10 +127,6 @@ fieldset{border:0;padding:0;margin:0}
 .quien input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
 .quien:has(:checked){background:var(--rosa);box-shadow:inset 0 0 0 2px var(--tinta)}.quien:has(:focus-visible){outline:3px solid #1f6fd1}
 .error{color:#a81a2c;font-weight:700}.error:empty{display:none}
-#carga{display:grid;gap:16px}
-.carga fieldset{display:grid;grid-template-columns:130px 1fr 1fr;gap:6px 16px;padding:14px 0;border-top:1px solid var(--raya)}
-.carga legend{float:left;font:600 20px var(--titulo);padding-top:28px;margin:0}
-.carga label{font-size:16px;margin-bottom:3px}
 
 .barra{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
 .personas{display:flex;align-items:center;gap:10px;white-space:nowrap}.personas .boton{width:48px;padding:0;font-size:24px;flex:none}.personas b{min-width:22px;text-align:center;font-size:22px}
@@ -159,22 +155,45 @@ dialog[open]{display:flex;flex-direction:column;gap:14px}
 #toast .enlace{color:var(--trigo)}
 #papel{display:none}
 
-@media(max-width:1180px){.papelito{display:none}}
+.portada{position:relative;overflow:hidden}
+.portada>div:first-child{position:relative;z-index:1}
+.portada>div:first-child{min-height:356px}.bocadillo{align-self:flex-start;margin-bottom:0;padding:18px 26px 20px}.bocadillo h1{font-size:clamp(27px,2.6vw,34px)}.papelito{align-self:flex-start;margin:0 70px 0 auto}
+.estante{position:absolute;bottom:31px;left:calc(clamp(16px,3vw,36px) + min(300px,32%) + 18px);right:24px;max-width:860px;display:flex;align-items:flex-end;gap:14px;justify-content:space-between;pointer-events:none}
+.estante img{display:block;flex:0 1 auto;height:auto}
+.d-albahaca{width:104px}.d-utensilios{width:88px}.d-limones{width:104px}.d-tomates{width:112px}.d-aceite{width:96px}
+.colgante{position:absolute;top:0;right:-34px;width:170px;filter:drop-shadow(0 6px 6px rgba(90,50,30,.18));pointer-events:none}
+.fondo-deco{position:relative;overflow:hidden;background:url(img/deco-fondo.svg) 0 0/384px 400px}
+.fondo-deco .cuerpo{position:relative}
+.olivo{position:absolute;width:250px;pointer-events:none}
+.olivo.uno{right:-60px;top:350px;transform:rotate(60deg)}.olivo.dos{left:-86px;bottom:90px;transform:rotate(-8deg)}
+.minis{display:flex;flex-wrap:wrap;gap:12px}.minis:empty{display:none}
+.mini{display:grid;gap:6px;width:120px}.mini img{width:120px;height:150px;object-fit:cover;border-radius:14px}.mini .boton{padding:6px}
+.plan{display:grid;gap:14px}
+.plan-fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start}
+.plan-foto{border:0;padding:0;background:#fff;border-radius:18px;overflow:hidden;cursor:zoom-in;box-shadow:0 2px 8px rgba(130,70,45,.14);min-height:60px;max-width:900px}
+.plan-foto:disabled{padding:24px;cursor:default}
+.plan-foto img{width:100%;display:block}
+dialog.visor{width:min(1200px,calc(100vw - 16px));height:calc(100dvh - 16px);max-height:none;padding:16px}
+.visor .fila .boton{width:52px;padding:0;font-size:24px}
+.lupa{overflow:auto;flex:1;border-radius:14px;background:#efe3d6;overscroll-behavior:contain}
+.lupa img{display:block;max-width:none;cursor:zoom-in}
+
+@media(max-width:1180px){.papelito{display:none}.d-utensilios{display:none!important}.bocadillo{margin-right:90px}}
 @media(max-width:1060px){.rejilla{grid-template-columns:minmax(0,1fr)}.tarjetas.cuatro{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
 @media(max-width:860px){
 body{display:block;padding-bottom:76px}
 .barra-lado{padding:10px 16px}.marca{flex-direction:row;margin:0;font-size:22px}.marca img{width:54px;border-width:3px}
-nav{position:fixed;inset:auto 0 0;z-index:4;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--papel);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -3px 14px rgba(110,60,40,.18)}
-nav .extra{display:none}nav a{flex-direction:column;gap:2px;padding:6px 2px;font-size:15px;min-height:60px;justify-content:center}
+nav{position:fixed;inset:auto 0 0;z-index:4;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--papel);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -3px 14px rgba(110,60,40,.18)}
+nav .extra{display:none}nav a{flex-direction:column;gap:2px;padding:6px 2px;font-size:14px;line-height:1.15;text-align:center;min-height:60px;justify-content:center}
 #toast{bottom:86px}
 .dia{grid-template-columns:minmax(0,1fr)}.dia h2 small{display:inline;margin-left:10px}
 .receta-cab,.hoja,.par{grid-template-columns:minmax(0,1fr)}
-.carga fieldset{grid-template-columns:minmax(0,1fr)}.carga legend{padding:0;float:none}
 .lista{columns:1}
 }
 @media(max-width:560px){
+.portada>div:first-child{min-height:0}.bocadillo{align-self:auto}.colgante,.d-limones,.d-tomates{display:none!important}.estante{left:10px;right:10px}.estante .d-albahaca{width:78px}.estante .d-aceite{width:74px}
 .caja{padding:18px;border-radius:22px}.dias{padding:6px 16px}
-.portada>div{flex-direction:column-reverse;align-items:center;gap:14px;padding-top:18px}.bocadillo{margin:0;border-radius:26px 26px 8px 26px;padding:18px 22px;flex:none;width:100%}.heroe{width:210px}
+.portada>div:first-child{flex-direction:column-reverse;align-items:center;gap:14px;padding-top:18px}.bocadillo{margin:0;border-radius:26px 26px 8px 26px;padding:18px 22px;flex:none;width:100%}.heroe{width:210px}
 .hoy{grid-template-columns:minmax(0,1fr)}.tarjetas,.tarjetas.cuatro{grid-template-columns:1fr 1fr;gap:12px}.hoy-plato .foto{min-height:170px}
 .tres{grid-template-columns:1fr 1fr}.tres>:first-child{grid-column:1/-1}.form-foto{grid-template-columns:minmax(0,1fr)}
 .nota{flex-wrap:wrap;padding:18px}.nota img{width:74px}.semanas{flex-wrap:wrap}.semanas b{font-size:17px;flex:1;text-align:center;order:0}.semanas .enlace{flex-basis:100%;order:3;padding:0}

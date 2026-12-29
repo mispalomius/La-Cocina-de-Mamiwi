@@ -1,5 +1,5 @@
 'use strict';
-// La cocina de mamá. Todo lo que ella apunta se guarda en su aparato (IndexedDB).
+// La cocina de Mamiwi. Todo lo que ella apunta se guarda en su aparato (IndexedDB).
 // Los platos, menús y mensajes de Paloma están en datos/cuaderno.json.
 
 const $=s=>document.querySelector(s);
@@ -9,7 +9,7 @@ const sinAcentos=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').to
 const DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const MOMENTO=['comida','cena'];
 const TIPOS=['Legumbres','Verduras','Pescado','Pollo','Carne','Huevos','Pasta y arroz','Postres','Otros'];
-const ICONOS={inicio:'M4 11L12 4L20 11V20H14V14H10V20H4Z',recetas:'M12 6C10 4 6 4 3 5V19C6 18 10 18 12 20C14 18 18 18 21 19V5C18 4 14 4 12 6ZM12 6V20',semana:'M4 6H20V20H4ZM4 10H20M8 3V7M16 3V7',compra:'M5 8H19L20 21H4ZM8.5 8C8.5 2.5 15.5 2.5 15.5 8',mas:'M12 5V19M5 12H19',imprimir:'M7 9V3H17V9M7 18H4V9H20V18H17M7 14H17V21H7Z',cargar:'M12 15V3M7 8L12 3L17 8M4 14V20H20V14',corazon:'M12 20C4 14 3 10 4.5 7C6.5 3.8 10.5 4.5 12 8C13.5 4.5 17.5 3.8 19.5 7C21 10 20 14 12 20Z',reloj:'M12 3.5A8.5 8.5 0 1 0 12 20.5A8.5 8.5 0 1 0 12 3.5M12 7V12L15.5 14',sol:'M12 7.5A4.5 4.5 0 1 0 12 16.5A4.5 4.5 0 1 0 12 7.5M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.4 6.4M17.6 17.6L19 19M19 5L17.6 6.4M6.4 17.6L5 19',luna:'M19 14.5A8 8 0 1 1 10 4.5A6.5 6.5 0 0 0 19 14.5Z',izq:'M15 5L8 12L15 19',der:'M9 5L16 12L9 19'};
+const ICONOS={planes:'M6 3H15L19 7V21H6ZM15 3V7H19M9 11H16M9 14.5H16M9 18H13',inicio:'M4 11L12 4L20 11V20H14V14H10V20H4Z',recetas:'M12 6C10 4 6 4 3 5V19C6 18 10 18 12 20C14 18 18 18 21 19V5C18 4 14 4 12 6ZM12 6V20',semana:'M4 6H20V20H4ZM4 10H20M8 3V7M16 3V7',compra:'M5 8H19L20 21H4ZM8.5 8C8.5 2.5 15.5 2.5 15.5 8',mas:'M12 5V19M5 12H19',imprimir:'M7 9V3H17V9M7 18H4V9H20V18H17M7 14H17V21H7Z',cargar:'M12 15V3M7 8L12 3L17 8M4 14V20H20V14',corazon:'M12 20C4 14 3 10 4.5 7C6.5 3.8 10.5 4.5 12 8C13.5 4.5 17.5 3.8 19.5 7C21 10 20 14 12 20Z',reloj:'M12 3.5A8.5 8.5 0 1 0 12 20.5A8.5 8.5 0 1 0 12 3.5M12 7V12L15.5 14',sol:'M12 7.5A4.5 4.5 0 1 0 12 16.5A4.5 4.5 0 1 0 12 7.5M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.4 6.4M17.6 17.6L19 19M19 5L17.6 6.4M6.4 17.6L5 19',luna:'M19 14.5A8 8 0 1 1 10 4.5A6.5 6.5 0 0 0 19 14.5Z',izq:'M15 5L8 12L15 19',der:'M9 5L16 12L9 19'};
 const icono=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONOS[k]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* ---------- Fechas ---------- */
@@ -24,8 +24,8 @@ function rango(k){const a=deClave(k),b=deClave(mas(k,6));
   return a.getMonth()===b.getMonth()?`Del ${a.getDate()} al ${b.getDate()} de ${mes(b)}`:`Del ${a.getDate()} de ${mes(a)} al ${b.getDate()} de ${mes(b)}`}
 
 /* ---------- Guardado ---------- */
-let D={recetas:[],menus:[],mensajes:[]};   // lo que pone Paloma
-let E={v:1,semanas:{},recetas:[],personas:2,favoritas:[],ocultas:[],menus:{}};  // lo que se apunta en este aparato
+let D={recetas:[],planes:[],mensajes:[]};   // lo que pone Paloma
+let E={v:1,semanas:{},recetas:[],personas:2,favoritas:[],ocultas:[]};  // lo que se apunta en este aparato
 let fotos={};                              // id de receta -> imagen
 const nuevas={};                           // fotos recién publicadas, hasta que la web las tenga
 let bd=null,memoria=false;
@@ -48,7 +48,6 @@ function limpiarReceta(r){return {id:texto(r.id,40).replace(/[^A-Za-z0-9-]/g,'')
   ingredientes:(Array.isArray(r.ingredientes)?r.ingredientes:[]).map(x=>texto(x)).filter(Boolean),pasos:(Array.isArray(r.pasos)?r.pasos:[]).map(x=>texto(x,3000)).filter(Boolean),consejo:texto(r.consejo,600),desc:texto(r.desc,200),antes:(Array.isArray(r.antes)?r.antes:[]).map(x=>texto(x,600)).filter(Boolean),momento:(Array.isArray(r.momento)?r.momento:[]).filter(x=>MOMENTO.includes(x)),...(RE_FOTO.test(r.foto||'')?{foto:r.foto}:{})}}
 function limpiarEstado(x){
   const s={v:1,semanas:{},recetas:[],personas:Math.min(12,Math.max(1,Math.round(+x.personas)||2)),estrenado:!!x.estrenado};
-  s.menus=Object.fromEntries(Object.entries(x.menus||{}).filter(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&Number.isFinite(v)));
   for(const k of ['favoritas','ocultas'])s[k]=(Array.isArray(x[k])?x[k]:[]).filter(i=>typeof i==='string').map(i=>texto(i,60));
   s.recetas=(Array.isArray(x.recetas)?x.recetas:[]).map(limpiarReceta).filter(r=>r.id&&r.nombre);
   for(const [k,w] of Object.entries(x.semanas||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&w){
@@ -122,9 +121,11 @@ function compraDe(k){
 
 /* ---------- Mensajes de Paloma ---------- */
 let otro=0;
+// Unos días Mami y otros Mamiwi
+const apodo=()=>Math.round(deClave(hoy())/864e5)%2?'Mamiwi':'Mami';
 function mensaje(){const h=hoy(),deHoy=D.mensajes.filter(m=>m.fecha===h),otros=D.mensajes.filter(m=>!m.fecha);
   if(deHoy.length&&!otro)return deHoy[0].texto;
-  if(!otros.length)return '¡Te quiero, mamá!';
+  if(!otros.length)return '¡Te quiero, Mamiwi!';
   return otros[(Math.round(deClave(h)/864e5)+otro)%otros.length].texto}
 const nota=(titulo,t,cara='paloma-cara',boton='')=>`<section class="nota"><img src="img/${cara}.svg" alt=""><div><h2>${esc(titulo)}</h2><p>${esc(t)}</p></div>${boton}</section>`;
 
@@ -147,46 +148,41 @@ function vInicio(){
     return `<li><b class="${TONO[i%3]}">${DIAS[i].slice(0,3)}</b><span>${[0,1].map(m=>p[m].length?p[m].map(x=>esc(nombre(x))).join(', '):`<button class="enlace" data-a="proxelegir" data-l="${l}" data-d="${i}" data-m="${m}">Elegir ${MOMENTO[m]}</button>`).join('<br>')}</span></li>`}).join('');
   const g=compraDe(L).filter(([s])=>s!==BASICO).flatMap(([s,l])=>l.map(c=>({...c,tipo:'hecho'}))),cosas=[...w.extra.map((e,i)=>({clave:String(i),nombre:e.t,ok:e.ok,tipo:'extra'})),...g].sort((a,b)=>a.ok-b.ok);
   const favs=todas().sort((a,b)=>E.favoritas.includes(b.id)-E.favoritas.includes(a.id)||!!rutaFoto(b)-!!rutaFoto(a)).slice(0,4);
-  return `<header class="portada"><div><img class="heroe" src="img/paloma-cocina.svg" alt="Paloma con delantal y cuchara de madera"><div class="bocadillo"><h1>${saludo}, mamá!</h1><p>${esc(frase)}</p></div><a class="papelito" href="#semana"><b>Tu semana</b><span>${puestas} de 14 comidas elegidas</span><i><i style="width:${puestas/14*100}%"></i></i></a></div></header>
-  <div class="cuerpo rejilla">${menuNuevo(L)?`<div class="todo">${ofertaDe(L)}</div>`:''}<section class="caja">${titulo('corazon','Hoy en tu cocina',`<span class="fecha">${DIAS[d]}, ${new Date().getDate()} de ${mes(new Date())}</span>`)}<div class="hoy">${plato(0)}${plato(1)}</div></section>
+  return `<header class="portada"><div><img class="heroe" src="img/paloma-cocina.svg" alt="Paloma con delantal y cuchara de madera"><div class="bocadillo"><h1>${saludo}, ${apodo()}!</h1><p>${esc(frase)}</p></div><a class="papelito" href="#semana"><b>Tu semana</b><span>${puestas} de 14 comidas elegidas</span><i><i style="width:${puestas/14*100}%"></i></i></a></div><img class="colgante" src="img/deco-colgante.svg" alt=""><div class="estante" aria-hidden="true">${['albahaca','limones','utensilios','tomates','aceite'].map(x=>`<img src="img/deco-${x}.svg" alt="" class="d-${x}">`).join('')}</div></header>
+  <div class="fondo-deco"><img class="olivo uno" src="img/deco-olivo.svg" alt=""><img class="olivo dos" src="img/deco-olivo.svg" alt=""><div class="cuerpo rejilla">${planDe(L)?`<div class="todo">${avisoPlan(L)}</div>`:''}<section class="caja">${titulo('corazon','Hoy en tu cocina',`<span class="fecha">${DIAS[d]}, ${new Date().getDate()} de ${mes(new Date())}</span>`)}<div class="hoy">${plato(0)}${plato(1)}</div></section>
   <section class="caja">${titulo('semana','Próximos días')}<ul class="proximos">${prox}</ul></section>
   <section class="caja">${titulo('recetas','Recetas','<a class="boton rosa" href="#recetas">Ver todas</a>')}<ul class="tarjetas cuatro">${favs.map(tarjeta).join('')||'<li>Todavía no hay recetas.</li>'}</ul></section>
   <section class="caja">${titulo('compra','La compra')}${cosas.length?`<ul>${cosas.slice(0,5).map(c=>filaCompra(c,c.tipo)).join('')}</ul>`:'<p>Elige los platos y te preparo la lista.</p>'}<a class="boton rosa ancho" href="#compra">Ver la lista entera</a></section>
-  <div class="todo">${consejoDelDia()}</div></div>`}
+  <div class="todo">${consejoDelDia()}</div></div></div>`}
 
 function hueco(l,d,m){
   if(!l.length)return `<div class="hueco"><button class="boton vacio-b" data-a="elegir" data-d="${d}" data-m="${m}" aria-label="Elegir ${MOMENTO[m]} del ${DIAS[d].toLowerCase()}">${icono('mas')}Elegir ${MOMENTO[m]}</button></div>`;
   return `<div class="hueco">${l.map((p,i)=>`<button class="plato" data-a="plato" data-d="${d}" data-m="${m}" data-i="${i}">${foto(receta(p.id))}<span>${i?'':`<small>${m?'Cena':'Comida'}</small>`}<b>${esc(nombre(p))}</b></span></button>`).join('')}</div>`}
-// Menú que Paloma ha publicado para una semana y que aquí aún no se ha puesto ni descartado
-const menuNuevo=k=>D.menus.find(m=>m.semana===k&&E.menus[k]!==(m.v||0));
-function ofertaDe(k){const m=menuNuevo(k),v=vacia(k);
-  if(m)return `<section class="oferta"><img src="img/paloma-feliz.svg" alt=""><div><h2>¡Te he dejado el menú de esta semana!</h2><p>${v?'Ponlo y cambia después lo que quieras.':'Si lo pones, cambiará los platos que ya tienes elegidos.'}</p><div class="fila"><button class="boton oscuro" data-a="menu" data-id="${esc(m.id)}">Poner el menú de Paloma</button>${v?'':`<button class="boton" data-a="nomenu" data-k="${k}">Dejar lo que tengo</button>`}</div></div></section>`;
-  if(!v||location.hash!=='#semana')return '';
-  return `<section class="oferta"><div><h2>Esta semana está en blanco</h2><p>Elige los platos uno a uno, o empieza con todo puesto y cambia lo que quieras.</p><div class="fila">${D.menus.filter(m=>!m.semana||m.semana===k).map(m=>`<button class="boton oscuro" data-a="menu" data-id="${esc(m.id)}">Poner: ${esc(m.nombre||'el menú de Paloma')}</button>`).join('')}${vacia(mas(k,-7))?'':'<button class="boton" data-a="repetir">Repetir la semana anterior</button>'}<a class="boton" href="#cargar">Cargar la semana</a></div></div></section>`}
+const avisoPlan=k=>planDe(k)?`<section class="oferta"><img src="img/paloma-feliz.svg" alt=""><div><h2>¡Ya tienes el plan de Luisa de esta semana!</h2><div class="fila"><a class="boton oscuro" href="#planes">Ver el plan</a></div></div></section>`:'';
 function vSemana(){
-  const w=semana(lunes),h=hoy(),v=vacia(lunes),oferta=ofertaDe(lunes);
-  return `<div class="cuerpo"><div class="cabeza"><h1>Mi semana</h1><div class="fila"><a class="boton" href="#cargar">${icono('cargar')}Cargar la semana</a><button class="boton oscuro" data-a="imprimir" data-que="semana">${icono('imprimir')}Imprimir</button></div></div>${navSemana()}${oferta}
+  const w=semana(lunes),h=hoy(),v=vacia(lunes),oferta=avisoPlan(lunes)+(v&&!vacia(mas(lunes,-7))?'<div class="fila"><button class="boton" data-a="repetir">Repetir la semana anterior</button></div>':'');
+  return `<div class="cuerpo"><div class="cabeza"><h1>Mi semana</h1></div>${navSemana()}${oferta}
   <ul class="caja dias">${DIAS.map((n,d)=>{const f=mas(lunes,d);return `<li class="dia${f===h?' es-hoy':''}"><h2>${n}<small>${f===h?'Hoy, ':''}${deClave(f).getDate()} de ${mes(deClave(f))}</small></h2>${hueco(w.platos[d][0],d,0)}${hueco(w.platos[d][1],d,1)}</li>`}).join('')}</ul>
   ${v?'':'<p><button class="enlace" data-a="vaciar">Dejar la semana en blanco</button></p>'}</div>`}
 
 let filtro='',busca='';
 const coincide=r=>(!filtro||(filtro==='favoritas'?E.favoritas.includes(r.id):filtro==='mama'||filtro==='paloma'?r.de===filtro:r.tipo===filtro))&&(!busca||sinAcentos(r.nombre+' '+r.ingredientes.join(' ')).includes(sinAcentos(busca)));
 function tarjetas(){const l=todas().filter(coincide);
-  if(!l.length){const [t,s]=busca?['No encuentro ninguna receta así','Prueba con otra palabra, o apúntala tú.']:filtro==='favoritas'?['Todavía no hay favoritas','Toca el corazón de las recetas que más te gusten.']:filtro==='mama'?['Aquí irán las recetas de mamá','Apunta esa que te sale tan bien y no volverás a buscar el papelito.']:['Aquí no hay recetas todavía','Añade la primera.'];
+  if(!l.length){const [t,s]=busca?['No encuentro ninguna receta así','Prueba con otra palabra, o apúntala tú.']:filtro==='favoritas'?['Todavía no hay favoritas','Toca el corazón de las recetas que más te gusten.']:filtro==='mama'?['Aquí irán las recetas de Mami','Apunta esa que te sale tan bien y no volverás a buscar el papelito.']:['Aquí no hay recetas todavía','Añade la primera.'];
     return `<div class="caja vacio"><img src="img/mama-cara.svg" alt=""><h2>${t}</h2><p>${s}</p><a class="boton oscuro" href="#nueva">Añadir una receta</a></div>`}
   return `<ul class="tarjetas">${l.map(tarjeta).join('')}</ul>`}
 function vRecetas(){const usados=TIPOS.filter(t=>todas().some(r=>r.tipo===t));
   return `<div class="cuerpo"><div class="cabeza"><h1>Recetas</h1><a class="boton oscuro" href="#nueva">${icono('mas')}Añadir una receta</a></div>
-  <div class="filtros"><input id="busca" type="search" placeholder="Buscar plato o ingrediente" aria-label="Buscar plato o ingrediente" value="${esc(busca)}">${[['','Todas'],['favoritas','Favoritas'],['mama','De mamá'],['paloma','De Paloma'],...usados.map(t=>[t,t])].map(([k,t])=>`<button class="chip" data-a="filtro" data-k="${k}" aria-pressed="${filtro===k}">${t}</button>`).join('')}</div>
+  <div class="filtros"><input id="busca" type="search" placeholder="Buscar plato o ingrediente" aria-label="Buscar plato o ingrediente" value="${esc(busca)}">${[['','Todas'],['favoritas','Favoritas'],['mama','De Mami'],['paloma','De Paloma'],...usados.map(t=>[t,t])].map(([k,t])=>`<button class="chip" data-a="filtro" data-k="${k}" aria-pressed="${filtro===k}">${t}</button>`).join('')}</div>
   <div id="tarjetas">${tarjetas()}</div></div>`}
 function vReceta(id){const r=receta(id);
   if(!r)return `<div class="cuerpo"><div class="caja vacio"><h1>Esta receta ya no está</h1><a class="boton oscuro" href="#recetas">Ver las recetas</a></div></div>`;
   return `<div class="cuerpo"><p class="volver"><a href="#recetas">${icono('izq')}Recetas</a></p><div class="receta-cab"><div class="grande">${foto(r)}</div><div><h1>${esc(r.nombre)}</h1><p>${esc(r.tipo)}, para ${r.personas} ${r.personas===1?'persona':'personas'}${r.minutos?`, unos ${r.minutos} minutos`:''}</p>${r.desc?`<p>${esc(r.desc)}</p>`:''}<div class="fila"><button class="boton oscuro" data-a="poner" data-id="${esc(id)}">${icono('semana')}Poner en mi semana</button><button class="boton" data-a="imprimir" data-que="receta" data-id="${esc(id)}">${icono('imprimir')}Imprimir</button><a class="boton" href="#editar-${esc(id)}">${rutaFoto(r)?'Cambiar':'Cambiar o poner foto'}</a></div></div></div>
   <article class="caja hoja"><section><h2>Ingredientes</h2><ul class="ing">${r.ingredientes.map(i=>`<li>${esc(i)}</li>`).join('')||'<li>Sin apuntar</li>'}</ul></section><section>${r.antes?.length?`<h2>Antes de empezar</h2><ul class="ing antes">${r.antes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><br>`:''}<h2>Cómo se hace</h2>${r.pasos.length?`<ol>${r.pasos.map(p=>`<li><span>${esc(p)}</span></li>`).join('')}</ol>`:'<p>Sin apuntar</p>'}</section></article>
-  ${r.consejo?nota(r.de==='mama'?'El truco de mamá':'El truco de Paloma',r.consejo,r.de==='mama'?'mama-cara':'paloma-feliz'):''}<p><button class="enlace" data-a="borrar" data-id="${esc(id)}">Borrar receta</button></p></div>`}
+  ${r.consejo?nota(r.de==='mama'?'El truco de Mami':'El truco de Paloma',r.consejo,r.de==='mama'?'mama-cara':'paloma-feliz'):''}<p><button class="enlace" data-a="borrar" data-id="${esc(id)}">Borrar receta</button></p></div>`}
 
 let fotoForm=null; // null: sin cambios, '': quitar, 'data:…': nueva
-const BORRADOR='cuaderno-borrador',CARGA='cuaderno-carga';
+const BORRADOR='cuaderno-borrador';
 const leerLocal=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const ponerLocal=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let nombreNuevo='';
@@ -196,47 +192,30 @@ function vForm(id){const r=id?receta(id):null;if(id&&!r)return vReceta(id);
   <div class="form-foto"><div id="ver-foto">${verFoto(r&&rutaFoto(r))}</div><div><label for="f-foto">Foto del plato</label><input id="f-foto" type="file" accept="image/*"><small>Puedes dejarla para otro día.</small></div></div>
   <div><label for="f-nombre">Nombre del plato</label><input id="f-nombre" name="nombre" maxlength="120" value="${esc(v.nombre)}"></div>
   <div><label for="f-desc">En una frase <small>Si quieres.</small></label><input id="f-desc" name="desc" maxlength="200" value="${esc(v.desc)}"></div>
-  <fieldset><legend>¿De quién es la receta?</legend><div class="fila">${[['mama','De mamá'],['paloma','De Paloma']].map(([k,t])=>`<label class="quien"><input type="radio" name="de" value="${k}"${v.de===k?' checked':''}><img src="img/${k}-cara.svg" alt="">${t}</label>`).join('')}</div></fieldset>
+  <fieldset><legend>¿De quién es la receta?</legend><div class="fila">${[['mama','De Mami'],['paloma','De Paloma']].map(([k,t])=>`<label class="quien"><input type="radio" name="de" value="${k}"${v.de===k?' checked':''}><img src="img/${k}-cara.svg" alt="">${t}</label>`).join('')}</div></fieldset>
   <div class="tres"><div><label for="f-tipo">Tipo</label><select id="f-tipo" name="tipo">${TIPOS.map(t=>`<option${t===v.tipo?' selected':''}>${t}</option>`).join('')}</select></div><div><label for="f-personas">Personas</label><input id="f-personas" name="personas" type="number" inputmode="numeric" min="1" max="20" value="${esc(v.personas)}"></div><div><label for="f-minutos">Minutos</label><input id="f-minutos" name="minutos" type="number" inputmode="numeric" min="0" value="${esc(v.minutos)}"></div></div>
   <div class="par"><div><label for="f-ing">Ingredientes <small>Uno en cada línea. Así van solos a la lista de la compra.</small></label><textarea id="f-ing" name="ingredientes" rows="8" placeholder="200 g de arroz&#10;2 tomates&#10;Sal">${esc(v.ingredientes)}</textarea></div>
   <div><label for="f-pasos">Cómo se hace <small>Un paso en cada línea.</small></label><textarea id="f-pasos" name="pasos" rows="8">${esc(v.pasos)}</textarea></div></div>
   <div><label for="f-antes">Antes de empezar <small>Descongelar, marinar… Si hace falta.</small></label><textarea id="f-antes" name="antes" rows="2">${esc(v.antes)}</textarea></div>
   <div><label for="f-consejo">Un truco <small>Si quieres.</small></label><textarea id="f-consejo" name="consejo" rows="2">${esc(v.consejo)}</textarea></div>
   <p class="error" id="error" role="alert"></p>
-  <div class="fila"><button class="boton oscuro" type="submit">${gh?'Publicar para mamá':'Guardar receta'}</button><button class="boton" type="submit" value="otra">${gh?'Publicar':'Guardar'} y añadir otra</button><button class="enlace" type="button" data-a="cancelar" data-id="${esc(id||'')}">Cancelar</button></div></form></div>`}
+  <div class="fila"><button class="boton oscuro" type="submit">${gh?'Publicar para Mami':'Guardar receta'}</button><button class="boton" type="submit" value="otra">${gh?'Publicar':'Guardar'} y añadir otra</button><button class="enlace" type="button" data-a="cancelar" data-id="${esc(id||'')}">Cancelar</button></div></form></div>`}
 const verFoto=f=>f?`<img src="${esc(f)}" alt="Foto del plato"><button type="button" class="enlace" data-a="sinfoto">Quitar foto</button>`:'<span class="foto sin"></span>';
 
-/* ---------- Cargar la semana ---------- */
-let carga=null; // {texto, campos: 14 textos, aviso}: null si no se ha tocado
-const camposDe=k=>semana(k).platos.flat().map(l=>l.map(nombre).join('\n'));
-const RE_DIA=/^[^\p{L}\d]*(lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)(?!\p{L})/iu;
-const RE_MOM=/^[^\p{L}\d]*(comida|almuerzo|mediod[ií]a|cena|desayuno|media ma[ñn]ana|merienda|tentempi[eé]|snack|recena)\s*(?:[:\-–—.]\s*|$)/iu;
-const queDia=s=>{const m=s.match(RE_DIA);return m?DIAS.findIndex(d=>sinAcentos(d)===sinAcentos(m[1])):-1};
-const queMom=s=>{const m=s.match(RE_MOM);if(!m)return null;const k=sinAcentos(m[1]);return /^(comida|almuerzo|mediodia)$/.test(k)?0:k==='cena'?1:-1};
-// Reparte un menú pegado (por líneas o copiado de una tabla) en 14 huecos
-function repartir(txt){
-  const c=Array.from({length:14},()=>[]);let fuera=0,sueltas=0;
-  const pon=(d,m,s)=>{for(let x of s.split(/\s+\+\s+|\s*[;|]\s*/)){x=x.replace(/^[\s\-–—•*·:.]+/,'').replace(/^(primer(o| plato)?|segundo( plato)?|postre|[12][ºª.)])\s*[:\-–]?\s+/i,'').replace(/[\s.;,]+$/,'');
-    if(!x)continue;if(m===-1)fuera++;else if(d<0||m===null)sueltas++;else c[d*2+m].push(x)}};
-  const filas=txt.replace(/\r/g,'').split('\n').map(l=>l.split('\t').map(x=>x.trim())).filter(f=>f.some(Boolean));
-  const cab=filas.findIndex(f=>f.filter(x=>queDia(x)>=0).length>=2),cabM=filas.findIndex(f=>f.filter(x=>queMom(x)!==null).length>=2&&f.length>1);
-  if(cab>=0){const cols=filas[cab].map(queDia);let m=null;
-    for(const f of filas.slice(cab+1)){const q=queMom(f[0]);if(q!==null)m=q;f.forEach((x,i)=>{if(cols[i]>=0)pon(cols[i],m,x)})}}
-  else if(cabM>=0){const cols=filas[cabM].map(queMom);let d=-1;
-    for(const f of filas.slice(cabM+1)){const q=queDia(f[0]);if(q>=0)d=q;f.forEach((x,i)=>{if(cols[i]!==null&&cols[i]!==undefined)pon(d,cols[i],x)})}}
-  else{const L=filas.flatMap(f=>f.join('\n').replace(/([.;,)\s])(?=(?:comida|almuerzo|cena|desayuno|merienda|media mañana)\s*:)/giu,'$1\n').split('\n')).map(x=>x.trim()).filter(Boolean);
-    const quitaDia=l=>l.replace(RE_DIA,'').replace(/^\s*,?\s*\d{1,2}(\s*(de\s+)?\p{L}+(?=\s*(:|$))|\s*[/-]\s*\d{1,2}([/-]\d{2,4})?)?/iu,'').replace(/^\s*[:\-–—,.]\s*/,'').trim();
-    const hayMom=L.some(l=>queMom(quitaDia(l))!==null||queMom(l)!==null);let d=-1,m=null,n=0;
-    for(let l of L){const q=queDia(l);if(q>=0){d=q;m=null;n=0;l=quitaDia(l);if(!l)continue}
-      const k=queMom(l);if(k!==null){m=k;l=l.replace(RE_MOM,'');if(!l)continue}
-      if(hayMom)pon(d,m,l);else for(const x of l.split(/\s+\/\s+/)){pon(d,d<0?null:Math.min(n,1),x);n++}}}
-  return {campos:c.map(l=>l.join('\n')),fuera,sueltas,total:c.flat().length}}
-function vCargar(){const c=carga||{texto:'',campos:gh&&D.menus.some(m=>m.semana===lunes)?menuAPlatos(D.menus.find(m=>m.semana===lunes)).flat().map(l=>l.map(nombre).join('\n')):camposDe(lunes)};
-  return `<div class="cuerpo"><h1 class="solo">Cargar la semana</h1>${navSemana()}
-  <section class="caja form"><div><label for="c-texto">Pega aquí el menú entero <small>Copiado de un correo, un documento o una tabla, con los días y si es comida o cena. Yo lo reparto.</small></label><textarea id="c-texto" rows="6" placeholder="Lunes&#10;Comida: Lentejas con verduras&#10;Cena: Tortilla de patatas&#10;Martes…">${esc(c.texto)}</textarea></div><div class="fila"><button class="boton rosa" data-a="repartir">Repartir por días</button><p id="c-aviso" role="status">${esc(c.aviso||'')}</p></div></section>
-  <form class="caja" id="carga"><div class="cabeza"><h2>Repasa la semana</h2></div><p>Un plato en cada línea. También puedes escribirlos aquí directamente.</p><div class="carga">${DIAS.map((n,d)=>`<fieldset><legend>${n}</legend>${[0,1].map(m=>`<div><label for="c${d*2+m}">${m?'Cena':'Comida'}</label><textarea id="c${d*2+m}" data-campo="${d*2+m}" rows="2">${esc(c.campos[d*2+m])}</textarea></div>`).join('')}</fieldset>`).join('')}</div><div class="fila"><button class="boton oscuro">${gh?'Publicar para mamá':'Guardar en esta semana'}</button><a class="enlace" href="#semana" data-a="dejarcarga">Cancelar</a></div></form></div>`}
-const buscarPorNombre=t=>{const k=raiz(t);return todas().find(r=>raiz(r.nombre)===k)};
-const aPlatos=s=>s.split('\n').map(x=>x.trim()).filter(Boolean).map(t=>{const r=buscarPorNombre(t);return r?{id:r.id,t:r.nombre}:{t:t.slice(0,120)}});
+/* ---------- Planes de Luisa ---------- */
+const RE_PLAN=/^planes\/[A-Za-z0-9-]+\.jpg$/;
+const planesOrden=()=>(D.planes||[]).filter(p=>/^\d{4}-\d\d-\d\d$/.test(p.semana)&&Array.isArray(p.fotos)).sort((a,b)=>b.semana.localeCompare(a.semana));
+const planDe=k=>planesOrden().find(p=>p.semana===k);
+const rutaPlan=f=>nuevas[f]||(RE_PLAN.test(f)?f:'');
+const puedeSubir=()=>!!gh||enPrueba();
+let planNuevo=[]; // fotos elegidas, aún sin subir
+const vistas=()=>planNuevo.map((f,i)=>`<span class="mini"><img src="${esc(f)}" alt="Foto ${i+1}"><button type="button" class="boton" data-a="quitarfoto" data-i="${i}" aria-label="Quitar la foto ${i+1}">Quitar</button></span>`).join('');
+function vPlanes(){planNuevo=[];const L=lunesDe(new Date()),l=planesOrden();
+  const subir=!puedeSubir()?'':`<form class="caja form" id="subir-plan"><h2>Subir un plan</h2>${gh?'':'<p class="falta">Esto es una prueba: lo que subas aquí desaparece al cerrar.</p>'}<div class="par"><div><label for="p-semana">Semana</label><select id="p-semana">${[-3,-2,-1,0,1,2,3,4].map(n=>mas(L,n*7)).map(k=>`<option value="${k}"${k===L?' selected':''}>${rango(k)}${k===L?' (esta semana)':''}</option>`).join('')}</select></div><div><label for="p-fotos">Fotos del plan</label><input id="p-fotos" type="file" accept="image/*" multiple></div></div><div class="minis" id="p-ver"></div>
+  <div><label for="p-nota">Una nota para Mami <small>Si quieres.</small></label><input id="p-nota" maxlength="300"></div><div class="fila"><button class="boton oscuro">${gh?'Publicar para Mami':'Probar'}</button></div></form>`;
+  return `<div class="cuerpo"><h1 class="solo">Planes Luisa</h1>${subir}${l.length?l.map(p=>`<section class="caja plan" id="plan-${p.semana}"><div class="cabeza"><h2>${rango(p.semana)}</h2>${p.semana===L?'<span class="fecha">Esta semana</span>':''}</div>${p.nota?`<p>${esc(p.nota)}</p>`:''}<div class="plan-fotos">${p.fotos.filter(rutaPlan).map((f,i)=>`<button class="plan-foto" data-a="verplan" data-k="${p.semana}" data-i="${i}" aria-label="Ver en grande la foto ${i+1}"><img src="${esc(rutaPlan(f))}" alt="Plan de Luisa, ${rango(p.semana).toLowerCase()}, foto ${i+1}"></button>`).join('')}</div>${gh?`<p><button class="enlace" data-a="borrarplan" data-k="${p.semana}">Quitar este plan</button></p>`:''}</section>`).join('')
+  :`<div class="caja vacio"><img src="img/paloma-feliz.svg" alt=""><h2>Todavía no hay planes</h2><p>${gh?'Sube el primero aquí arriba.':'Aquí aparecerán los planes de Luisa en cuanto Paloma los suba.'}</p></div>`}</div>`}
+function verGrande(f,t){dlg.className='visor';abrir(t,`<div class="fila"><button class="boton" data-a="zoom" data-n="-1" aria-label="Más pequeño">−</button><button class="boton" data-a="zoom" data-n="1" aria-label="Más grande">+</button><span class="nota-peq">Toca la foto para acercarla.</span></div><div class="lupa"><img src="${esc(rutaPlan(f))}" alt="${esc(t)}" data-a="zoom" data-n="0" style="width:100%"></div>`)}
 
 /* ---------- Publicar con GitHub (solo Paloma) ---------- */
 // La llave se queda en este navegador y solo se envía a api.github.com.
@@ -250,33 +229,33 @@ async function api(ruta,op={},cx=gh){let r;
 const a64=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(o)};
 const de64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 const DATOS='/contents/datos/cuaderno.json';
-async function traer(cx){const x=await api(DATOS,{},cx);try{const d=JSON.parse(de64(x.content));if(!Array.isArray(d.recetas)||!Array.isArray(d.menus)||!Array.isArray(d.mensajes))throw 0;return {d,sha:x.sha}}catch{throw new Fallo('El archivo de recetas de GitHub no se puede leer.')}}
+async function traer(cx){const x=await api(DATOS,{},cx);try{const d=JSON.parse(de64(x.content));if(!Array.isArray(d.recetas)||!Array.isArray(d.mensajes))throw 0;return {d,sha:x.sha}}catch{throw new Fallo('El archivo de recetas de GitHub no se puede leer.')}}
 // Lee lo último publicado, aplica el cambio y lo sube. Si alguien publicó a la vez, repite.
 async function publicar(que,cambio){
   for(let n=0;;n++){const {d,sha}=await traer();cambio(d);
     try{await api(DATOS,{method:'PUT',body:JSON.stringify({message:que,content:a64(JSON.stringify(d,null,1)),sha})});D=d;notaEjemplo();return}
     catch(e){if(n<2&&(e.status===409||e.status===422))continue;throw e}}}
-async function subirFoto(id,url){const ruta=`fotos/${id}-${Date.now().toString(36)}.jpg`;await api('/contents/'+ruta,{method:'PUT',body:JSON.stringify({message:'Foto de receta',content:url.split(',')[1]})});return ruta}
-async function borrarFoto(ruta){if(!RE_FOTO.test(ruta||''))return;try{const x=await api('/contents/'+ruta);await api('/contents/'+ruta,{method:'DELETE',body:JSON.stringify({message:'Quitar foto',sha:x.sha})})}catch(e){console.error(e)}}
+async function subirFoto(dir,id,url){const ruta=`${dir}/${id}-${Date.now().toString(36)}.jpg`;await api('/contents/'+ruta,{method:'PUT',body:JSON.stringify({message:'Foto',content:url.split(',')[1]})});return ruta}
+async function borrarFoto(ruta){if(!RE_FOTO.test(ruta||'')&&!RE_PLAN.test(ruta||''))return;try{const x=await api('/contents/'+ruta);await api('/contents/'+ruta,{method:'DELETE',body:JSON.stringify({message:'Quitar foto',sha:x.sha})})}catch(e){console.error(e)}}
 const notaEjemplo=()=>{$('#ejemplo').hidden=!D.ejemplo;$('#ejemplo').textContent='Los mensajes de Paloma son de ejemplo.'};
-const LISTO='Publicado. Mamá lo verá en un par de minutos.';
+const LISTO='Publicado. Mami lo verá en un par de minutos.';
 async function conEspera(b,f){const t=b?.textContent;if(b){b.disabled=true;b.textContent='Publicando…'}
   try{await f();return true}catch(e){console.error(e);avisar(e instanceof Fallo?e.message:'No se ha podido publicar. No se ha perdido nada: vuelve a intentarlo.');return false}finally{if(b?.isConnected){b.disabled=false;b.textContent=t}}}
 const repoDeAqui=()=>{const u=location.hostname.match(/^([\w-]+)\.github\.io$/)?.[1];return u?`${u}/${location.pathname.split('/')[1]||u+'.github.io'}`:''};
 const enTexto=m=>m.fecha?`${m.fecha.split('-').reverse().join('/')}: ${m.texto}`:m.texto;
 const deTexto=l=>{const m=l.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s*:\s*(.+)$/);return m?{fecha:`${m[3]}-${dos(+m[2])}-${dos(+m[1])}`,texto:m[4]}:{texto:l}};
 function vPaloma(){
-  if(!gh)return `<div class="cuerpo"><h1 class="solo">El rincón de Paloma</h1><form class="caja form" id="conectar"><p>Conecta tu GitHub en este navegador y lo que cargues le llegará a mamá. Lo que ella añade se queda en su aparato.</p>
+  if(!gh)return `<div class="cuerpo"><h1 class="solo">El rincón de Paloma</h1><form class="caja form" id="conectar"><p>Conecta tu GitHub en este navegador y lo que cargues le llegará a Mami. Lo que ella añade se queda en su aparato.</p>
   ${enPrueba()?'<p class="falta">En esta versión de prueba no se puede conectar. Funcionará cuando la web tenga su propia dirección.</p>':''}
   <div><label for="g-repo">Sitio en GitHub <small>Tu usuario, una barra y el nombre del repositorio.</small></label><input id="g-repo" autocapitalize="off" spellcheck="false" placeholder="usuario/repositorio" value="${esc(repoDeAqui())}"></div>
   <div><label for="g-llave">Tu llave de GitHub <small>Hazla solo para este repositorio y con permiso “Contents: Read and write”.</small></label><input id="g-llave" type="password" autocomplete="off"></div>
-  <p class="nota-peq">La llave se guarda solo en este navegador. No la pongas en el móvil de mamá ni en un ordenador compartido. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crear una llave en GitHub</a></p>
+  <p class="nota-peq">La llave se guarda solo en este navegador. No la pongas en el móvil de Mami ni en un ordenador compartido. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crear una llave en GitHub</a></p>
   <p class="error" id="g-error" role="alert"></p><div class="fila"><button class="boton oscuro"${enPrueba()?' disabled':''}>Conectar</button></div></form></div>`;
   return `<div class="cuerpo"><div class="cabeza"><h1>El rincón de Paloma</h1><button class="boton" data-a="desconectar">Desconectar</button></div>
   <p>Conectada a ${esc(gh.repo)}. Lo que publiques lo verá cualquiera que tenga la dirección de la web.</p>
-  <section class="caja form"><h2>Publicar</h2><div class="fila"><a class="boton rosa" href="#nueva">${icono('mas')}Añadir una receta</a><a class="boton rosa" href="#cargar">${icono('cargar')}Cargar la semana</a></div></section>
-  <form class="caja form" id="mensajes"><div><label for="g-mensajes">Mensajes para mamá <small>Uno en cada línea. Sale uno distinto cada día. Para una fecha concreta, empieza así: 14/02/2027: ¡Feliz día!</small></label><textarea id="g-mensajes" rows="10">${esc(D.mensajes.map(enTexto).join('\n'))}</textarea></div><div class="fila"><button class="boton oscuro">Publicar mensajes</button></div></form>
-  ${D.recetas.some(r=>r.ejemplo)?'<section class="caja form"><h2>Recetas de ejemplo</h2><p>Son las que no tienen foto y venían como muestra. Puedes quitarlas todas a la vez. Las que hayas cambiado tú se quedan.</p><div class="fila"><button class="boton" data-a="sinejemplos">Quitar los ejemplos</button></div></section>':''}</div>`}
+  <section class="caja form"><h2>Publicar</h2><div class="fila"><a class="boton rosa" href="#nueva">${icono('mas')}Añadir una receta</a><a class="boton rosa" href="#planes">${icono('planes')}Subir un plan de Luisa</a></div></section>
+  <form class="caja form" id="mensajes"><div><label for="g-mensajes">Mensajes para Mami <small>Uno en cada línea. Sale uno distinto cada día. Para una fecha concreta, empieza así: 14/02/2027: ¡Feliz día!</small></label><textarea id="g-mensajes" rows="10">${esc(D.mensajes.map(enTexto).join('\n'))}</textarea></div><div class="fila"><button class="boton oscuro">Publicar mensajes</button></div></form>
+</div>`}
 
 /* ---------- La compra ---------- */
 const filaCompra=(c,a,extra='')=>`<li class="cosa"><label><input type="checkbox" data-c="${a}" value="${esc(c.clave)}"${c.ok?' checked':''}><span>${esc(c.nombre)}</span><em>${esc(c.cuanto||'')}</em></label>${extra}</li>`;
@@ -293,7 +272,7 @@ function vCompra(){const g=compraDe(lunes),w=semana(lunes),hay=g.length||w.extra
 
 function pintar(arriba){
   const h=location.hash.slice(1)||'inicio';let html,tab='recetas';
-  if(h==='recetas')html=vRecetas();else if(h==='semana'){html=vSemana();tab='semana'}else if(h==='cargar'){html=vCargar();tab='cargar'}else if(h==='compra'){html=vCompra();tab='compra'}
+  if(h==='recetas')html=vRecetas();else if(h==='semana'){html=vSemana();tab='semana'}else if(h==='planes'){html=vPlanes();tab='planes'}else if(h==='compra'){html=vCompra();tab='compra'}
   else if(h==='paloma'){html=vPaloma();tab='paloma'}
   else if(h==='nueva'){html=vForm();tab='nueva'}else if(h.startsWith('editar-'))html=vForm(h.slice(7));
   else if(h.startsWith('receta-'))html=vReceta(h.slice(7));else{html=vInicio();tab='inicio'}
@@ -309,6 +288,7 @@ function avisar(t,deshacer){clearTimeout(reloj);const c=$('#toast');c.innerHTML=
   if(deshacer)c.querySelector('button').onclick=()=>{E=deshacer;guardar();pintar();c.innerHTML=''};
   reloj=setTimeout(()=>c.innerHTML='',deshacer?9000:5000)}
 const copiaE=()=>structuredClone(E);
+dlg.addEventListener('close',()=>{dlg.className=''});
 function abrir(titulo,cuerpo){dlg.innerHTML=`<div class="dcab"><h2 id="dlg-t">${esc(titulo)}</h2><button class="boton" data-a="cerrar">Cerrar</button></div>${cuerpo}`;if(!dlg.open)dlg.showModal()}
 const preguntar=(t,cuerpo,si)=>new Promise(ok=>{abrir(t,`<p>${esc(cuerpo)}</p><div class="fila"><button class="boton oscuro" id="d-si">${esc(si)}</button><button class="boton" data-a="cerrar">No, dejarlo</button></div>`);
   let r=false;$('#d-si').onclick=()=>{r=true;dlg.close()};dlg.addEventListener('close',()=>ok(r),{once:true})});
@@ -326,7 +306,7 @@ const enPrueba=()=>!!window.claude||window.self!==window.top; // dentro de la vi
 function papel(que,id){const p=$('#papel');p.className=que==='semana'?'':'vertical';const w=semana(lunes);
   if(que==='semana')p.innerHTML=`<div class="p-cab"><h1>El menú de la semana</h1><p>${rango(lunes)}</p></div><table class="p-sem"><thead><tr><th></th><th>Comida</th><th>Cena</th></tr></thead><tbody>${DIAS.map((n,d)=>`<tr><th>${n}</th>${[0,1].map(m=>`<td>${w.platos[d][m].map(x=>esc(nombre(x))).join('<br>')}</td>`).join('')}</tr>`).join('')}</tbody></table><div class="p-pie"><img src="img/paloma-cocina.svg" alt=""><p>${esc(mensaje())}<br>Paloma</p></div>`;
   if(que==='compra')p.innerHTML=`<div class="p-cab"><h1>La compra</h1><p>${rango(lunes)}</p></div><div class="p-lista">${[...(w.extra.length?[['Apuntado a mano',w.extra.map(e=>({nombre:e.t,ok:e.ok}))]]:[]),...compraDe(lunes)].map(([s,l])=>[s,l.filter(c=>!c.ok)]).filter(([,l])=>l.length).map(([s,l])=>`<section><h3>${s}</h3><ul>${l.map(c=>`<li><span>${esc(c.nombre)}${c.cuanto?`: ${esc(c.cuanto)}`:''}</span></li>`).join('')}</ul></section>`).join('')}</div>`;
-  if(que==='receta'){const r=receta(id);p.innerHTML=`<div class="p-rec"><h1>${esc(r.nombre)}</h1><p>Para ${r.personas} ${r.personas===1?'persona':'personas'}</p><h2>Ingredientes</h2><ul class="ing">${r.ingredientes.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${r.antes?.length?`<h2>Antes de empezar</h2><p>${r.antes.map(esc).join('<br>')}</p>`:''}<h2>Cómo se hace</h2><ol>${r.pasos.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${r.consejo?`<h2>El truco de ${r.de==='mama'?'mamá':'Paloma'}</h2><p>${esc(r.consejo)}</p>`:''}</div>`}}
+  if(que==='receta'){const r=receta(id);p.innerHTML=`<div class="p-rec"><h1>${esc(r.nombre)}</h1><p>Para ${r.personas} ${r.personas===1?'persona':'personas'}</p><h2>Ingredientes</h2><ul class="ing">${r.ingredientes.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${r.antes?.length?`<h2>Antes de empezar</h2><p>${r.antes.map(esc).join('<br>')}</p>`:''}<h2>Cómo se hace</h2><ol>${r.pasos.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${r.consejo?`<h2>El truco de ${r.de==='mama'?'Mami':'Paloma'}</h2><p>${esc(r.consejo)}</p>`:''}</div>`}}
 async function imprimir(que,id){
   if(enPrueba())return abrir('Imprimir','<p>En esta versión de prueba el botón de imprimir está apagado. Funcionará cuando la web tenga su propia dirección.</p>');
   papel(que,id);await Promise.all([...$('#papel').querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));print()}
@@ -340,9 +320,9 @@ async function recuperar(f){let x;
   const fs=Object.fromEntries(Object.entries(x.fotos||{}).filter(([k,v])=>/^[A-Za-z0-9-]+$/.test(k)&&typeof v==='string'&&FOTO.test(v)));
   try{await poner({estado:x.estado,...Object.fromEntries(Object.entries(fs).map(([k,v])=>['foto:'+k,v]))},true)}catch{return avisar('No he podido recuperar la copia. Todo sigue como estaba.')}
   E=x.estado;fotos=fs;pintar(true);avisar('Copia recuperada.')}
-async function reducir(f){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();
-  const k=Math.min(1,900/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,i.naturalWidth*k);c.height=Math.max(1,i.naturalHeight*k);
-  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.78)}finally{URL.revokeObjectURL(u)}}
+async function reducir(f,lado=900,q=.78){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();
+  const k=Math.min(1,lado/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,i.naturalWidth*k);c.height=Math.max(1,i.naturalHeight*k);
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}finally{URL.revokeObjectURL(u)}}
 
 /* ---------- Acciones ---------- */
 const A={
@@ -350,10 +330,6 @@ const A={
   hoyelegir(b){lunes=lunesDe(new Date());abrirElegir((new Date().getDay()+6)%7,+b.dataset.m,semana(lunes).platos[(new Date().getDay()+6)%7][+b.dataset.m].length?0:null)},
   proxelegir(b){lunes=b.dataset.l;abrirElegir(+b.dataset.d,+b.dataset.m)},
   favorita(b){const id=b.dataset.id,i=E.favoritas.indexOf(id);i<0?E.favoritas.push(id):E.favoritas.splice(i,1);guardar();b.setAttribute('aria-pressed',i<0);if(filtro==='favoritas'&&$('#tarjetas'))$('#tarjetas').innerHTML=tarjetas()},
-  repartir(){const t=$('#c-texto').value;if(!t.trim()){$('#c-aviso').textContent='Pega primero el menú.';return}
-    const x=repartir(t);if(!x.total){$('#c-aviso').textContent='No he sabido repartirlo. Comprueba que salen los días, o escríbelo abajo.';return}
-    carga={texto:t,campos:x.campos,aviso:`He colocado ${x.total} platos.${x.fuera?' He dejado fuera desayunos, meriendas y similares.':''}${x.sueltas?` ${x.sueltas===1?'1 línea no sé':x.sueltas+' líneas no sé'} dónde va${x.sueltas===1?'':'n'}: repásalo.`:''}`};ponerLocal(CARGA,carga);pintar();$('#carga').scrollIntoView({block:'nearest'})},
-  dejarcarga(){carga=null;ponerLocal(CARGA,null)},
   apuntar(){const {d,m,i}=destino;nombreNuevo=nombre(semana(lunes).platos[d][m][i]);dlg.close();if(location.hash==='#nueva')pintar(true);else location.hash='nueva'},
   mover(b){lunes=mas(lunes,+b.dataset.n);repintar(`[data-a=mover][data-n="${b.dataset.n}"]`)},
   hoy(){lunes=lunesDe(new Date());pintar()},
@@ -366,8 +342,6 @@ const A={
   escoger(b){colocar({id:b.dataset.id,t:receta(b.dataset.id).nombre})},
   libre(){colocar({t:buscaD.trim().slice(0,120)})},
   cerrar(){dlg.close()},
-  nomenu(b){E.menus[b.dataset.k]=menuNuevo(b.dataset.k).v||0;guardar();pintar()},
-  menu(b){const x=D.menus.find(m=>m.id===b.dataset.id),antes=copiaE();if(location.hash!=='#semana')lunes=x.semana||lunesDe(new Date());if(x.semana)E.menus[x.semana]=x.v||0;paraCambiar(lunes).platos=menuAPlatos(x);guardar();repintar('h1');avisar('Menú puesto. Cambia lo que quieras.',antes)},
   repetir(){const antes=copiaE();paraCambiar(lunes).platos=structuredClone(semana(mas(lunes,-7)).platos);guardar();pintar();avisar('He copiado la semana anterior.',antes)},
   vaciar(){const antes=copiaE(),w=paraCambiar(lunes);w.platos=nuevaSemana().platos;w.hecho={};guardar();pintar(true);avisar('Semana en blanco.',antes)},
   filtro(b){filtro=b.dataset.k;repintar(`[data-a=filtro][data-k="${filtro}"]`)},
@@ -376,37 +350,39 @@ const A={
   ponerdia(b){destino={d:+b.dataset.d,m:+b.dataset.m,i:null};A.escoger(b)},
   async borrar(b){const r=receta(b.dataset.id);
     if(gh&&D.recetas.some(x=>x.id===r.id)&&!E.recetas.some(x=>x.id===r.id)){
-      if(!await preguntar('Borrar receta',`“${r.nombre}” desaparecerá también de la web de mamá.`,'Sí, borrarla'))return;
-      if(await conEspera(b,()=>publicar('Borrar receta',d=>{d.recetas=d.recetas.filter(x=>x.id!==r.id);for(const m of d.menus)m.dias=m.dias.map(x=>x.map(l=>l.map(p=>p===r.id?r.nombre:p)))}))){borrarFoto(r.foto);location.hash='recetas';avisar(LISTO)}return}
+      if(!await preguntar('Borrar receta',`“${r.nombre}” desaparecerá también de la web de Mami.`,'Sí, borrarla'))return;
+      if(await conEspera(b,()=>publicar('Borrar receta',d=>{d.recetas=d.recetas.filter(x=>x.id!==r.id);}))){borrarFoto(r.foto);location.hash='recetas';avisar(LISTO)}return}
     if(!await preguntar('Borrar receta',`¿Seguro que quieres borrar “${r.nombre}”?`,'Sí, borrarla'))return;
     const antes=copiaE();E.recetas=E.recetas.filter(x=>x.id!==r.id);if(D.recetas.some(x=>x.id===r.id))E.ocultas.push(r.id);E.favoritas=E.favoritas.filter(x=>x!==r.id);
     for(const w of Object.values(E.semanas))for(const p of w.platos.flat(2))if(p.id===r.id){delete p.id;p.t=r.nombre}
     guardar();location.hash='recetas';avisar('Receta borrada.',antes)},
   cancelar(b){ponerLocal(BORRADOR,null);location.hash=b.dataset.id?'receta-'+b.dataset.id:'recetas'},
   sinfoto(){fotoForm='';$('#ver-foto').innerHTML=verFoto();$('#f-foto').value=''},
+  verplan(b){const p=planDe(b.dataset.k);verGrande(p.fotos.filter(rutaPlan)[+b.dataset.i],rango(p.semana))},
+  zoom(b){const i=$('.lupa img'),a=parseInt(i.style.width),n=+b.dataset.n,z=n?Math.min(400,Math.max(100,a+n*60)):a>100?100:220;
+    const c=i.parentNode,x=(c.scrollLeft+c.clientWidth/2)/c.scrollWidth,y=(c.scrollTop+c.clientHeight/2)/c.scrollHeight;i.style.width=z+'%';c.scrollTo(x*c.scrollWidth-c.clientWidth/2,y*c.scrollHeight-c.clientHeight/2)},
+  quitarfoto(b){planNuevo.splice(+b.dataset.i,1);$('#p-ver').innerHTML=vistas()},
+  async borrarplan(b){const p=planDe(b.dataset.k);if(!await preguntar('Quitar este plan',`El plan ${rango(p.semana).replace('Del','del')} desaparecerá de la web de Mami.`,'Sí, quitarlo'))return;
+    if(await conEspera(b,()=>publicar('Quitar plan',d=>{d.planes=(d.planes||[]).filter(x=>x.semana!==p.semana)}))){p.fotos.forEach(borrarFoto);pintar();avisar(LISTO)}},
   personas(b){E.personas=Math.min(12,Math.max(1,E.personas+ +b.dataset.n));guardar();repintar(`[data-a=personas][data-n="${b.dataset.n}"]`)},
   quitarextra(b){const antes=copiaE(),[e]=paraCambiar(lunes).extra.splice(+b.dataset.i,1);guardar();pintar();avisar(`He quitado: ${e.t}.`,antes)},
   imprimir(b){imprimir(b.dataset.que,b.dataset.id)},
   async desconectar(){if(!await preguntar('Desconectar GitHub','Se borrará la llave de este navegador. Lo publicado sigue en la web.','Sí, desconectar'))return;gh=null;ponerLocal(LLAVE,null);pintar(true)},
-  async sinejemplos(b){if(!await preguntar('Quitar los ejemplos','Se quitarán de la web las recetas de ejemplo. Las tuyas se quedan.','Sí, quitarlos'))return;
-    if(await conEspera(b,()=>publicar('Quitar ejemplos',d=>{const n=new Map(d.recetas.filter(r=>r.ejemplo).map(r=>[r.id,r.nombre]));d.recetas=d.recetas.filter(r=>!r.ejemplo);d.menus=d.menus.filter(m=>m.semana);for(const m of d.menus)m.dias=m.dias.map(x=>x.map(l=>l.map(p=>n.get(p)||p)))}))){pintar();avisar(LISTO)}},
-  imprimirmenu(){imprimir('semana')},
   copia:guardarCopia,recuperar(){$('#archivo').click()}
 };
 // Los platos apuntados sin receta con este mismo nombre quedan enlazados a ella
 const enlazar=r=>{for(const w of Object.values(E.semanas))for(const p of w.platos.flat(2))if(!receta(p.id)&&raiz(p.t||'')===raiz(r.nombre)){p.id=r.id;p.t=r.nombre}};
-const menuAPlatos=x=>DIAS.map((_,d)=>MOMENTO.map((_,m)=>(x.dias[d]?.[m]||[]).map(p=>{const r=D.recetas.find(q=>q.id===p);return r?{id:p,t:r.nombre}:{t:String(p)}})));
-
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(b)return A[b.dataset.a](b);
   if(e.target===dlg||e.target.closest('dialog a'))dlg.close()});
 document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='busca'){busca=t.value;$('#tarjetas').innerHTML=tarjetas()}
   else if(t.id==='d-busca'){buscaD=t.value;$('#d-lista').innerHTML=opciones()}
-  else if(t.form?.id==='form'&&t.type!=='file'){const f=Object.fromEntries(new FormData(t.form));f.id=t.form.dataset.id;ponerLocal(BORRADOR,f)}
-  else if(t.id==='c-texto'||t.dataset.campo){carga={texto:$('#c-texto').value,campos:[...document.querySelectorAll('[data-campo]')].map(x=>x.value)};ponerLocal(CARGA,carga)}});
+  else if(t.form?.id==='form'&&t.type!=='file'){const f=Object.fromEntries(new FormData(t.form));f.id=t.form.dataset.id;ponerLocal(BORRADOR,f)}});
 document.addEventListener('change',async e=>{const t=e.target;
   if(t.id==='archivo'&&t.files[0]){const f=t.files[0];t.value='';return recuperar(f)}
+  if(t.id==='p-fotos'){const fs=[...t.files];t.value='';for(const f of fs)try{planNuevo.push(await reducir(f,1800,.85))}catch{avisar(`No he podido abrir “${f.name}”. Prueba con una foto JPG o PNG.`)}
+    if($('#p-ver'))$('#p-ver').innerHTML=vistas();return}
   if(t.id==='f-foto'&&t.files[0]){try{fotoForm=await reducir(t.files[0]);$('#ver-foto').innerHTML=verFoto(fotoForm)}catch{t.value='';avisar('No he podido abrir esa foto. Prueba con otra.')}return}
   if(t.dataset.c){const w=paraCambiar(lunes);if(t.dataset.c==='extra')w.extra[+t.value].ok=t.checked;else if(t.checked)w.hecho[t.value]=true;else delete w.hecho[t.value];
     guardar();repintar(`[data-c="${t.dataset.c}"][value="${CSS.escape(t.value)}"]`)}});
@@ -417,23 +393,20 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
     try{e.submitter.disabled=true;D=(await traer(cx)).d;gh=cx;ponerLocal(LLAVE,cx);pintar(true);avisar('Conectada.')}catch(x){$('#g-error').textContent=x.message;e.submitter.disabled=false}return}
   if(f.id==='mensajes'){const l=$('#g-mensajes').value.split('\n').map(x=>x.trim()).filter(Boolean).map(deTexto);
     if(await conEspera(e.submitter,()=>publicar('Mensajes',d=>{d.mensajes=l;d.ejemplo=false})))avisar(LISTO);return}
-  if(f.id==='carga'){const antes=copiaE(),campos=[...f.querySelectorAll('[data-campo]')].map(x=>aPlatos(x.value));
-    if(gh){const k=lunes;if(!campos.flat().length)return avisar('La semana está vacía. Escribe algún plato.');
-      // Solo se publican enlaces a recetas que ya están publicadas; el resto va con su nombre
-      const dias=DIAS.map((_,d)=>[campos[d*2],campos[d*2+1]].map(l=>l.map(p=>D.recetas.some(r=>r.id===p.id)?p.id:p.t)));
-      if(!await conEspera(e.submitter,()=>publicar('Menú de la semana',d=>{d.menus=d.menus.filter(m=>m.semana!==k);d.menus.push({id:'s'+k,semana:k,nombre:'El menú de Paloma',v:Date.now(),dias})})))return;
-      A.dejarcarga();E.menus[k]=D.menus.find(m=>m.semana===k).v;paraCambiar(k).platos=menuAPlatos(D.menus.find(m=>m.semana===k));await guardar();location.hash='semana';avisar(LISTO);return}
-    paraCambiar(lunes).platos=DIAS.map((_,d)=>[campos[d*2],campos[d*2+1]]);if(!await guardar())return;
-    A.dejarcarga();location.hash='semana';const sin=new Set(campos.flat().filter(p=>!p.id).map(p=>raiz(p.t))).size;
-    avisar(sin?`Semana cargada. ${sin===1?'Hay 1 plato':`Hay ${sin} platos`} sin receta: tócalos para añadirla.`:'Semana cargada.',antes);return}
+  if(f.id==='subir-plan'){const k=$('#p-semana').value,nota=$('#p-nota').value.trim(),fs=[...planNuevo];if(!fs.length)return avisar('Elige primero alguna foto del plan.');
+    const pon=(d,rutas)=>{d.planes=Array.isArray(d.planes)?d.planes:[];const p=d.planes.find(x=>x.semana===k);if(p){p.fotos.push(...rutas);if(nota)p.nota=nota}else d.planes.push({semana:k,fotos:rutas,...(nota?{nota}:{})})};
+    if(!gh){if(!enPrueba())return;const rutas=fs.map((u,i)=>{const x=`planes/${k}-${Date.now().toString(36)}${i}.jpg`;nuevas[x]=u;return x});pon(D,rutas);pintar();avisar('Así lo verá Mami.');return}
+    const subidas=[];
+    if(!await conEspera(e.submitter,async()=>{for(const u of fs){const x=await subirFoto('planes',k,u);nuevas[x]=u;subidas.push(x)}await publicar('Plan de la semana',d=>pon(d,subidas))})){subidas.forEach(borrarFoto);return}
+    pintar();avisar(LISTO);return}
   if(f.id!=='form')return;const otraMas=e.submitter?.value==='otra';
   const seguir=()=>{if(!otraMas)location.hash='receta-'+id;else if(location.hash==='#nueva')pintar(true);else location.hash='nueva'};
   const v=Object.fromEntries(new FormData(f)),lineas=s=>s.split('\n').map(x=>x.trim().replace(/^[-•*·]\s*/,'')).filter(Boolean);
   if(!v.nombre.trim()){$('#error').textContent='Ponle un nombre al plato.';$('#f-nombre').focus();return}
   const id=f.dataset.id||'m'+Date.now().toString(36),r=limpiarReceta({...v,id,nombre:v.nombre.trim(),ingredientes:lineas(v.ingredientes),pasos:lineas(v.pasos),antes:lineas(v.antes),momento:receta(id)?.momento});
   if(gh){const vieja=D.recetas.find(x=>x.id===id);let ruta=fotoForm===''?'':r.foto||vieja?.foto||'';const nueva=fotoForm||(fotoForm===null&&fotos[id])||null;
-    const bien=await conEspera(e.submitter,async()=>{if(nueva)ruta=await subirFoto(id,nueva);const lista={...r,...(ruta?{foto:ruta}:{})};if(!ruta)delete lista.foto;
-      await publicar('Receta: '+r.nombre,d=>{const k=d.recetas.findIndex(x=>x.id===id);k<0?d.recetas.unshift(lista):d.recetas[k]=lista;for(const m of d.menus)m.dias=m.dias.map(x=>x.map(l=>l.map(p=>raiz(p)===raiz(r.nombre)?id:p)))})});
+    const bien=await conEspera(e.submitter,async()=>{if(nueva)ruta=await subirFoto('fotos',id,nueva);const lista={...r,...(ruta?{foto:ruta}:{})};if(!ruta)delete lista.foto;
+      await publicar('Receta: '+r.nombre,d=>{const k=d.recetas.findIndex(x=>x.id===id);k<0?d.recetas.unshift(lista):d.recetas[k]=lista})});
     if(!bien)return;
     if(nueva)nuevas[id]=nueva;else if(!ruta)delete nuevas[id];if(vieja?.foto&&vieja.foto!==ruta)borrarFoto(vieja.foto);
     E.recetas=E.recetas.filter(x=>x.id!==id);delete fotos[id];enlazar(r);await guardar({['foto:'+id]:null});ponerLocal(BORRADOR,null);avisar(LISTO);return seguir()}
@@ -442,12 +415,13 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
   if(await guardar(extra)){ponerLocal(BORRADOR,null);avisar('¡Receta guardada!')}
   seguir()});
 // Una foto que aún no está en la web se ve como plato vacío
-document.addEventListener('error',e=>{const s=e.target.closest?.('.foto');if(s&&e.target.tagName==='IMG'){e.target.remove();s.classList.add('sin')}},true);
+document.addEventListener('error',e=>{const s=e.target.closest?.('.foto');if(s&&e.target.tagName==='IMG'){e.target.remove();s.classList.add('sin')}
+  const p=e.target.closest?.('.plan-foto');if(p){p.disabled=true;p.textContent='Esta foto acaba de subirse. Vuelve a mirar en un par de minutos.'}},true);
 addEventListener('hashchange',()=>{if(dlg.open)dlg.close();pintar(true)});
 // Al volver a abrir la web otro día, pasa a la fecha nueva
-document.addEventListener('visibilitychange',()=>{if(document.hidden||hoy()===diaVisto)return;const eraActual=lunes===lunesDe(deClave(diaVisto));diaVisto=hoy();otro=0;if(eraActual)lunes=lunesDe(new Date());if(!$('#form')&&!$('#carga'))pintar()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden||hoy()===diaVisto)return;const eraActual=lunes===lunesDe(deClave(diaVisto));diaVisto=hoy();otro=0;if(eraActual)lunes=lunesDe(new Date());if(!$('#form')&&!$('#subir-plan'))pintar()});
 
-$('#nav').innerHTML=[['inicio','Inicio'],['recetas','Recetas'],['semana','Mi semana'],['compra','La compra'],['nueva','Añadir receta','mas'],['cargar','Cargar semana']].map(([h,t,i])=>`<a href="#${h}"${i||h==='cargar'?' class="extra"':''}>${icono(i||h)}<span>${t}</span></a>`).join('')+`<button class="extra" data-a="imprimirmenu">${icono('imprimir')}<span>Imprimir menú</span></button>`;
+$('#nav').innerHTML=[['inicio','Inicio'],['recetas','Recetas'],['semana','Mi semana'],['compra','La compra'],['planes','Planes Luisa'],['nueva','Añadir receta','mas']].map(([h,t,i])=>`<a href="#${h}"${i?' class="extra"':''}>${icono(i||h)}<span>${t}</span></a>`).join('');
 
 /* ---------- Empezar ---------- */
 (async()=>{
@@ -459,5 +433,5 @@ $('#nav').innerHTML=[['inicio','Inicio'],['recetas','Recetas'],['semana','Mi sem
   // La primera versión empezaba con una semana de ejemplo: se quita una sola vez
   if(E.estrenado){for(const w of Object.values(E.semanas)){w.platos=nuevaSemana().platos;w.hecho={}}E.estrenado=false;guardar()}
   notaEjemplo();
-  carga=leerLocal(CARGA);pintar();
+  pintar();
 })();
